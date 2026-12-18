@@ -7,19 +7,58 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Parfüm">
+<meta name="referrer" content="no-referrer">
 <script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#f6efe6;color:#2a1d15;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){#gate{background:#1a1310;color:#f3e7da}#gate input{background:#2a201b;color:#f3e7da;border-color:#5a4535}}
+#gate .box{max-width:340px;width:100%;text-align:center}
+#gate h1{font:600 26px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+#gate p{margin:0 0 18px;opacity:.75}
+#gate input{width:100%;box-sizing:border-box;font-size:18px;padding:12px 14px;border:1px solid #d8c6b2;border-radius:12px;background:#fff;text-align:center;letter-spacing:.08em}
+#gate button{margin-top:12px;width:100%;font-size:17px;padding:12px;border:0;border-radius:12px;background:#a8683a;color:#fff;font-weight:600}
+#gate .err{color:#b3402a;min-height:1.4em;margin-top:10px;font-size:14px}
+</style>
 <script>
-/* Claude yerine Firebase: sayfanın beklediği claude.use('db'|'user') arayüzü */
+/* Claude yerine Firebase: sayfanın beklediği claude.use('db'|'user') arayüzü.
+   Güvenlik: anonim Firebase girişi + davet kodu. Veritabanı kuralları yalnızca
+   davet koduyla katılmış cihazlara okuma/yazma izni verir (firestore.rules). */
 (function(){
   const cfg={"apiKey": "AIzaSyAySYEFD7mn0RqnIuzjZC7OAjkamGlq6iI", "authDomain": "parfum-rehberi-11d40.firebaseapp.com", "projectId": "parfum-rehberi-11d40", "storageBucket": "parfum-rehberi-11d40.firebasestorage.app", "messagingSenderId": "858193887504", "appId": "1:858193887504:web:5ea7ec6ffc288b09cf6595"};
   let dev=null;try{dev=localStorage.getItem('parfum-cihaz')}catch(e){}
   if(!dev){dev='c-'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('parfum-cihaz',dev)}catch(e){}}
   window.__adopt=id=>{dev=id;try{localStorage.setItem('parfum-cihaz',id)}catch(e){}};
-  let fdb=null;
-  try{firebase.initializeApp(cfg);fdb=firebase.firestore()}catch(e){console.error(e)}
+  let fdb=null,auth=null;
+  try{firebase.initializeApp(cfg);fdb=firebase.firestore();auth=firebase.auth()}catch(e){console.error(e)}
+  let hashCode=null;const m=/[#&]davet=([a-z0-9]+)/i.exec(location.hash||'');
+  if(m){hashCode=m[1].toLowerCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  function gate(uid,resolve){
+    const g=document.createElement('div');g.id='gate';
+    g.innerHTML='<form class="box"><h1>Parfüm rehberi</h1><p>Bu site arkadaş grubuna özel. Devam etmek için davet kodunu gir.</p><input name="k" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Davet kodu"><button type="submit">Gir</button><div class="err" role="alert"></div></form>';
+    const f=g.querySelector('form'),inp=f.k,err=g.querySelector('.err'),btn=f.querySelector('button');
+    async function tryCode(c){
+      c=String(c||'').trim().toLowerCase().replace(/\s+/g,'');if(!c){err.textContent='Kodu yaz.';return}
+      btn.disabled=true;err.textContent='';
+      try{await fdb.doc('members/'+uid).set({code:c,at:firebase.firestore.FieldValue.serverTimestamp()});g.remove();resolve(fdb)}
+      catch(e){err.textContent=e&&e.code==='permission-denied'?'Kod yanlış.':'Bağlanılamadı, tekrar dene.'}
+      btn.disabled=false}
+    f.addEventListener('submit',e=>{e.preventDefault();tryCode(inp.value)});
+    (document.body?Promise.resolve():new Promise(r=>document.addEventListener('DOMContentLoaded',r))).then(()=>{document.body.appendChild(g);if(hashCode){inp.value=hashCode;tryCode(hashCode)}});
+  }
+  const ready=new Promise(resolve=>{
+    if(!fdb||!auth){resolve(fdb);return}
+    auth.signInAnonymously().then(async c=>{
+      const uid=c.user.uid;
+      try{const d=await fdb.doc('members/'+uid).get({source:'server'});if(d.exists){resolve(fdb);return}}
+      catch(e){if(e&&e.code==='permission-denied'){resolve(fdb);return} /* eski açık kurallar: kapı yok */
+        try{const d=await fdb.doc('members/'+uid).get();if(d.exists){resolve(fdb);return}}catch(_){} }
+      gate(uid,resolve);
+    }).catch(e=>{console.warn('anonim giriş yok',e&&e.code);resolve(fdb)}); /* Authentication henüz açık değil */
+  });
   const user={me:async()=>({id:dev,name:'Bu cihaz'}),id:async()=>dev};
-  window.claude={use:async n=>n==='db'?fdb:n==='user'?user:null};
+  window.claude={use:async n=>n==='db'?ready:n==='user'?user:null};
 })();
 </script>
 <title>Parfüm rehberi</title>
@@ -148,6 +187,8 @@ html{overflow-x:clip}
 .sm-sep{flex-basis:100%;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 .sm-e{flex:none;display:inline-flex;align-items:center;gap:2px;font:500 13px var(--sans);color:var(--mute);transition:color .15s}
 @keyframes smIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){main>section.tin-r{animation:tinR .34s cubic-bezier(.22,.9,.3,1) both}main>section.tin-l{animation:tinL .34s cubic-bezier(.22,.9,.3,1) both}main>section.tin-f{animation:tinF .28s ease-out both}@keyframes tinR{from{opacity:0;transform:translateX(28px) scale(.985)}}@keyframes tinL{from{opacity:0;transform:translateX(-28px) scale(.985)}}@keyframes tinF{from{opacity:0;transform:translateY(10px)}}}
+main{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.sm-r{animation:none}}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:16px 0}
 .opts button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px var(--sans);min-height:64px;cursor:pointer}
@@ -364,6 +405,7 @@ const origOf=id=>[...D.values()].filter(d=>d.clone===id);
 const label=p=>p?`${p.name} — ${p.brand}`:'?';
 const byLabel=s=>{const n=norm(s);for(const [id,p] of P)if(norm(label(p))===n||norm(p.name)===n||(p.aliases||[]).some(a=>norm(a)===n))return id;return null};
 const links=p=>{const q=encodeURIComponent(p.brand+' '+p.name);return `<a href="https://www.akakce.com/arama/?q=${q}" target="_blank" rel="noopener">Akakçe</a> · <a href="https://www.cimri.com/arama?q=${q}" target="_blank" rel="noopener">Cimri</a> · <a href="${p.fragrantica&&/^https:\/\//.test(p.fragrantica)?esc(p.fragrantica):'https://www.fragrantica.com/search/?query='+q}" target="_blank" rel="noopener">Fragrantica</a>`};
+const dots=l=>{l=Math.max(0,Math.min(5,Math.round(+l)||0));return '●'.repeat(l)+'○'.repeat(5-l)};
 const tl=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
 const ak=p=>p?.prices?.trusted?.tl?p.prices.trusted:p?.prices?.akakce?.tl?p.prices.akakce:null;
 const mini=v=>{const m=/(\d+(?:[.,]\d+)?)\s*ml/i.exec(v?.title||'');return m&&parseFloat(m[1].replace(',','.'))<30?` · ${m[1]} ml mini`:''};
@@ -531,9 +573,9 @@ function renderOpen(){
   if(acc.length)h+=`<h3>Ana akorlar</h3>${acc.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span><i style="width:${Math.max(0,Math.min(100,+v||0))}%"></i></span><span class="muted">${esc(v)}</span></div>`).join('')}`;
   if(q.seasons)h+=`<p class="muted">Mevsim: ${q.seasons.map(esc).join(', ')}${q.times?' · '+q.times.map(esc).join(', '):''}</p>`;
   const ds=dupesOf(open);
-  if(ds.length)h+=`<h3>Muadil önerisi</h3>${ds.map(d=>{const c=P.get(d.clone),cv=ak(c);return `<div class="sug"><div class="hd2"><b>${esc(c?.name)}</b><span class="tagc">${'●'.repeat(d.level)}${'○'.repeat(5-d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(c?.brand||'')}${d.note?' · '+esc(d.note):''}${d.addedBy&&d.addedBy!=='başlangıç'?' · ekleyen: '+esc(d.addedBy):''}</div><div class="ft"><span>${cv?`<b>${tl(cv.tl)}</b> ${cv.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':cv.site?`<span class="muted">${esc(cv.site)}</span>`:''}${v&&+v.tl>+cv.tl?` <span class="muted">· ${tl(v.tl-cv.tl)} daha ucuz</span>`:''}`:'<span class="muted">fiyat yok</span>'}</span><button data-open="${esc(d.clone)}">İncele</button></div></div>`}).join('')}`;
+  if(ds.length)h+=`<h3>Muadil önerisi</h3>${ds.map(d=>{const c=P.get(d.clone),cv=ak(c);return `<div class="sug"><div class="hd2"><b>${esc(c?.name)}</b><span class="tagc">${dots(d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(c?.brand||'')}${d.note?' · '+esc(d.note):''}${d.addedBy&&d.addedBy!=='başlangıç'?' · ekleyen: '+esc(d.addedBy):''}</div><div class="ft"><span>${cv?`<b>${tl(cv.tl)}</b> ${cv.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':cv.site?`<span class="muted">${esc(cv.site)}</span>`:''}${v&&+v.tl>+cv.tl?` <span class="muted">· ${tl(v.tl-cv.tl)} daha ucuz</span>`:''}`:'<span class="muted">fiyat yok</span>'}</span><button data-open="${esc(d.clone)}">İncele</button></div></div>`}).join('')}`;
   const os=origOf(open);
-  if(os.length)h+=`<h3>Şunun muadili</h3>${os.map(d=>`<div class="sug"><div class="hd2"><b>${esc(P.get(d.original)?.name)}</b><span class="tagc">${'●'.repeat(d.level)}${'○'.repeat(5-d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(P.get(d.original)?.brand||'')}${d.note?' · '+esc(d.note):''}</div><div class="ft"><span>${ak(P.get(d.original))?`<b>${tl(ak(P.get(d.original)).tl)}</b>`:''}</span><button data-open="${esc(d.original)}">İncele</button></div></div>`).join('')}`;
+  if(os.length)h+=`<h3>Şunun muadili</h3>${os.map(d=>`<div class="sug"><div class="hd2"><b>${esc(P.get(d.original)?.name)}</b><span class="tagc">${dots(d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(P.get(d.original)?.brand||'')}${d.note?' · '+esc(d.note):''}</div><div class="ft"><span>${ak(P.get(d.original))?`<b>${tl(ak(P.get(d.original)).tl)}</b>`:''}</span><button data-open="${esc(d.original)}">İncele</button></div></div>`).join('')}`;
   const sm=similar(open);
   if(sm.length)h+=`<h3>Benzer kokular</h3><div class="chips">${sm.map(([i,s])=>`<button class="pill" data-open="${esc(i)}">${esc(P.get(i).name)} · %${pct(s)}</button>`).join('')}</div>`;
   h+=`<h3>Fiyat</h3><p>${links(p)}</p><div>${price(p)}</div>
@@ -670,7 +712,7 @@ function renderMe(){
   if(want.length){let tot=0,cheap=0,miss=0,cmiss=0;
     const rows=want.map(i=>{const pr=priceOf(i);const d=dupesOf(i).filter(d=>priceOf(d.clone)!=null).sort((a,b)=>b.level-a.level||priceOf(a.clone)-priceOf(b.clone))[0];
       const dp=d?priceOf(d.clone):null;if(pr==null)miss++;tot+=pr??0;const mn=Math.min(pr??Infinity,dp??Infinity);if(mn<Infinity)cheap+=mn;else cmiss++;
-      const ex=d?`<div class="why">Ucuz seçenek: <b>${esc(P.get(d.clone).name)}</b> (${esc(P.get(d.clone).brand)}) · ${tl(dp)}${ak(P.get(d.clone)).verified?' · ✔ onaylı':''} · benzerlik ${'●'.repeat(d.level)}${'○'.repeat(5-d.level)}</div>`:'';
+      const ex=d?`<div class="why">Ucuz seçenek: <b>${esc(P.get(d.clone).name)}</b> (${esc(P.get(d.clone).brand)}) · ${tl(dp)}${ak(P.get(d.clone)).verified?' · ✔ onaylı':''} · benzerlik ${dots(d.level)}</div>`:'';
       return item(i,'want',ex)}).join('');
     h+=`<div class="note">Listedekileri kendisinden alırsan yaklaşık <b>${tl(tot)}</b>${miss?` (${miss} tanesinin fiyatı bilinmiyor)`:''}. Her biri için en ucuz seçeneği (muadil dahil) alırsan <b>${tl(cheap)}</b>${cmiss?` (${cmiss} tanesi hesaba girmedi)`:''}.</div><div class="grid">${rows}</div>`}
   else h+='<p class="muted">Henüz eklemedin. Katalogda bir parfümü açıp “İstiyorum” da diyebilirsin.</p>';
@@ -736,7 +778,9 @@ function renderAll(){renderPeople();renderDl();if(tab==='you')renderYou();if(tab
 /* ---------- olaylar ---------- */
 const TN={you:'Keşfet',wiz:'Sihirbaz',cat:'Katalog',me:'Alanım',people:'Profil',dupe:'Muadil ekle',add:'Parfüm ekle'};
 function toTop(){const f=()=>{scrollTo(0,0);const r=document.scrollingElement||document.documentElement;r.scrollTop=0;document.body.scrollTop=0};const a=document.activeElement;if(a&&a!==document.body&&!a.matches('input,textarea,select'))a.blur?.();f();requestAnimationFrame(()=>{f();requestAnimationFrame(f)});setTimeout(f,80);setTimeout(f,260)}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;$('tabname').textContent=TN[tab]||'';toTop();dispatchEvent(new CustomEvent('parfum-tab',{detail:tab}));document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);renderAll()});
+const TORD=['you','wiz','cat','me','people'];
+function tabAnim(from,to){const el=$('t-'+to);if(!el||from===to)return;const a=TORD.indexOf(from),b=TORD.indexOf(to);el.classList.remove('tin-l','tin-r','tin-f');void el.offsetWidth;el.classList.add(a<0||b<0?'tin-f':b>a?'tin-r':'tin-l');clearTimeout(el._ta);el._ta=setTimeout(()=>el.classList.remove('tin-l','tin-r','tin-f'),450)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const prev=tab;tab=b.dataset.t;$('tabname').textContent=TN[tab]||'';toTop();dispatchEvent(new CustomEvent('parfum-tab',{detail:tab}));document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);renderAll();tabAnim(prev,tab)});
 const goCat=()=>{if(tab!=='cat')document.querySelector('nav button[data-t="cat"]').click();else renderCat()};
 $('hq').oninput=()=>{if(tab==='you'){hf.q=$('hq').value.trim();if($('hs'))$('hs').value=$('hq').value;renderHomeList(true);return}$('q').value=$('hq').value;goCat()};
 document.addEventListener('click',e=>{let x;
@@ -768,7 +812,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='fpr'){const v=$('pr-v').value.trim().replace(',','.');if(!v||isNaN(+v))return;const d=new Date();
-    await save('perfumes/'+open,{prices:{[$('pr-s').value]:{tl:+v,date:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,by:U.get(me)?.name||''}}},true);return}
+    await save('perfumes/'+open,{['prices.'+$('pr-s').value]:{tl:+v,date:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,by:U.get(me)?.name||''}},true);return}
   if(f.id==='fp'){const n=$('p-name').value.trim();if(!n)return;let id=slug(n);if(U.has(id))id+='-'+Date.now().toString(36);
     const doc={name:n,likes:[],dislikes:[],want:[],have:[],budget:'ikisi'};if(ACCT&&!linkedId())doc.owner=ACCT.id;if(await save('profiles/'+id,doc)){f.reset();pfNew=false;pick(id)}return}
   if(f.id==='fa'){const n=$('a-name').value.trim(),b=$('a-brand').value.trim();let id=slug(b+'-'+n);
