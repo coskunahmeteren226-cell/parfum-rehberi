@@ -210,6 +210,11 @@ main{overflow-x:clip}
 #lgbar .lg-tab-icon i{font-size:25px}
 .lg #lgbar{display:flex}.lg nav.tabs{display:none}
 @media(min-width:900px){.lg #lgbar{display:none}.lg nav.tabs{display:flex}}
+.qz-h{font-size:18px;margin:22px 0 4px}
+.qz-skip{display:flex;gap:10px;align-items:center;font:500 15px var(--sans);margin:10px 0 4px;color:var(--mute)}.qz-skip input{width:auto;margin:0}
+.qz-seas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qz-seas span{display:inline-flex;align-items:center;gap:6px;font:500 14px var(--sans);padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--acc2)}
+.qz-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px}.qz-tabs button:disabled{opacity:.4;cursor:default}
+.wz-q i{color:var(--acc2)}
 /* yazdıkça öneri */
 .acw{position:relative}[data-ac]{scroll-margin-top:14px}
 .acl{background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-top:6px;overflow:hidden;box-shadow:0 10px 28px #2a1d1422;font-weight:400}
@@ -443,10 +448,9 @@ function vec(p){
 }
 function cos(a,b){let d=0,na=0,nb=0;for(const k in a){na+=a[k]**2;if(k in b)d+=a[k]*b[k]}for(const k in b)nb+=b[k]**2;return na&&nb?d/Math.sqrt(na*nb):0}
 function add(t,v,f){for(const k in v)t[k]=(t[k]||0)+v[k]*f}
-function taste(u){
-  if(!u)return null;const pos=[...new Set([...(u.likes||[]),...(u.have||[])])].filter(i=>vecs.has(i)),neg=(u.dislikes||[]).filter(i=>vecs.has(i));
-  if(!pos.length)return null;const t={};pos.forEach(i=>add(t,vecs.get(i),1/pos.length));neg.forEach(i=>add(t,vecs.get(i),-.3/neg.length));return t;
-}
+// kişisel zevk artık eldeki parfümlerden değil, mevsim testinin cevaplarından çıkar
+function taste(u){return u?qzTaste(u):null}
+const fit=(t,v)=>Math.min(1,cos(t,v)/.65);
 const pct=x=>Math.max(0,Math.round(x*100));
 function similar(id,n=6){const v=vecs.get(id),base=prof(P.get(id));if(!v)return[];return[...vecs].filter(([i])=>i!==id&&prof(P.get(i))!==base&&!P.get(i).profileFrom).map(([i,w])=>[i,cos(v,w)]).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 const dupesOf=id=>[...D.values()].filter(d=>d.original===id).sort((a,b)=>b.level-a.level);
@@ -470,7 +474,7 @@ const pic=(id,p,big)=>PH.has(id)?`<img src="${!big&&TH[id]?TH[id]:'img/'+encodeU
 const tint=p=>{const a=Object.entries(prof(p).accords||{}).sort((x,y)=>y[1]-x[1])[0];return a&&AC[norm(a[0])]||AC[a?.[0]]||'#b98a5e'};
 const bottle=c=>`<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="22" y="2" width="16" height="13" rx="2" fill="#c9a36b"/><rect x="25" y="14" width="10" height="7" fill="#a98450"/><rect x="6" y="21" width="48" height="60" rx="9" fill="#fff" fill-opacity=".55" stroke="#8a6a4a" stroke-opacity=".35"/><rect x="9" y="34" width="42" height="44" rx="7" fill="${c}"/><rect x="12" y="26" width="5" height="48" rx="2.5" fill="#fff" fill-opacity=".45"/><rect x="20" y="46" width="22" height="14" rx="1.5" fill="#fff" fill-opacity=".75"/></svg>`;
 const accTxt=p=>Object.entries(prof(p).accords||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>k[0].toLocaleUpperCase('tr')+k.slice(1)).join(' & ');
-function card(id,extra=''){const p=P.get(id);if(!p)return'';const u=U.get(me),t=taste(u),m=t&&vecs.has(id)?`<span class="match">%${pct(cos(t,vecs.get(id)))} uyum</span>`:'';const v=ak(p),w=u&&(u.want||[]).includes(id);
+function card(id,extra='',noM){const p=P.get(id);if(!p)return'';const u=U.get(me),t=!noM&&taste(u),m=t&&vecs.has(id)?`<span class="match">%${pct(fit(t,vecs.get(id)))} uyum</span>`:'';const v=ak(p),w=u&&(u.want||[]).includes(id);
   const sub=[p.brand,accTxt(p)].filter(Boolean).map(esc).join(' · ');
   return `<button class="card" data-open="${esc(id)}"><span class="th${PH.has(id)?' ph':''}">${pic(id,p)}</span><span class="cb"><span class="n">${esc(p.name)}</span><span class="br">${sub}</span><span class="br">${m}${m?' · ':''}${esc(p.kind||'')}${p.year?' · '+esc(p.year):''}</span>${v?`<span class="pr">${tl(v.tl)}${esc(mini(v))} ${v.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':v.site?`<span class="muted">· ${esc(v.site)}</span>`:''}</span>`:''}${extra?`<span class="ex">${extra}</span>`:''}</span><i class="${w?'ph-fill':'ph'} ph-bookmark-simple bm ${w?'on':''}" aria-hidden="true"></i></button>`}
 
@@ -570,6 +574,8 @@ function renderPeople(){
   const s=$('prof');s.innerHTML='<option value="">Profil seç…</option>'+[...U].map(([i,u])=>`<option value="${esc(i)}" ${i===me?'selected':''}>${esc(u.name)}${u.owner&&ACCT&&u.owner===ACCT.id?' ✓':''}</option>`).join('');
   const el=$('t-people');if(!el||tab!=='people')return;
   const u=U.get(me),lid=linkedId();
+  if(u&&qz){renderQuiz(el);return}
+  if(!u)qz=null;
   const sw=`<div class="sw" role="list">${[...U].map(([i,x])=>`<button role="listitem" class="${i===me?'on':''}" data-pick="${esc(i)}" aria-pressed="${i===me}"><span style="position:relative">${avatar(x)}${x.owner?`<span class="lk" title="Bir cihaza bağlı"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i></span>`:''}</span><small>${esc(x.name)}</small></button>`).join('')}<button data-pfnew="1"><span class="nw"><i class="ph ph-plus" aria-hidden="true"></i></span><small>Yeni profil</small></button></div>`;
   const newForm=`<form id="fp" style="margin-top:10px" ${pfNew||!U.size?'':'hidden'}><label>Yeni profil adı<input id="p-name" required placeholder="ör. Ahmet" autocomplete="nickname"></label><button class="b p" type="submit"><i class="ph ph-user-plus" aria-hidden="true"></i>Profil oluştur${ACCT&&!lid?' ve bu cihaza bağla':''}</button></form>`;
   let h='<div class="pf">';
@@ -581,15 +587,16 @@ function renderPeople(){
   h+=`<div class="pf-hero" style="--h2:${d.top.length?c2+'aa':'#c98b4e88'};--h3:${d.top.length?c3+'99':'#7d553099'}"><div class="pf-top">${avatar(u)}<div class="pf-id"><div class="pf-per">${pe?esc(pe[1]):'Koku imzası bekleniyor'}</div><h1>${esc(u.name)}</h1>${mine?`<span class="pf-acc"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Bu cihaza bağlı</span>`:u.owner?`<span class="pf-acc"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i>Başka cihaza bağlı</span>`:''}</div></div>
   <p class="pf-desc">${pe?esc(pe[2]):'Birkaç parfümü beğen ya da koleksiyonuna ekle; koku imzan burada belirecek.'}</p>
   <div class="pf-stats"><div><b>${have.length}</b><small>Koleksiyon</small></div><div><b>${want.length}</b><small>İstek</small></div><div><b>${likes.length}</b><small>Beğeni</small></div><div><b>${val?(val>=1000?(Math.round(val/100)/10).toLocaleString('tr-TR')+'b':val):'–'}</b><small>Değer ₺</small></div></div></div>`;
+  h+=qzSection(u);
   if(d.top.length){const t5=d.top.slice(0,5),rest=d.top.slice(5).reduce((a,[,v])=>a+v,0);let acc=0;
     const segs=[...t5,...(rest>.001?[['diğer',rest]]:[])].map(([k,v])=>{const a=acc;acc+=v;return`${k==='diğer'?'var(--line)':colOf(k)} ${(a*100).toFixed(1)}% ${(acc*100).toFixed(1)}%`});
     h+=`<div class="pf-sec"><h3><i class="ph ph-dna" aria-hidden="true"></i>Koku DNA'n</h3><p class="muted" style="margin:0">${d.n} parfümünden çıkarıldı</p><div class="dna"><div class="donut" style="background:conic-gradient(${segs.join(',')})"><span><span><b>%${Math.round(t5[0][1]*100)}</b>${esc(cap(t5[0][0]))}</span></span></div><div class="lg2">${t5.map(([k,v])=>`<div><i style="background:${colOf(k)}"></i><span>${esc(cap(k))}</span><em>%${Math.round(v*100)}</em></div>`).join('')}</div></div>
     ${d.notes.length?`<h3 style="font-size:16px;margin-top:16px"><i class="ph ph-drop" aria-hidden="true"></i>En sevdiğin notalar</h3><div class="nts">${d.notes.map(([k,c])=>`<span>${esc(k)}${c>1?`<b>×${c}</b>`:''}</span>`).join('')}</div>`:''}
     ${Object.keys(d.sea).length?(()=>{const mx=Math.max(...SEAS.map(([k])=>d.sea[k]||0));return`<h3 style="font-size:16px;margin-top:16px"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Mevsimin</h3><div class="sea">${SEAS.map(([k,ic,l])=>`<div class="${(d.sea[k]||0)===mx&&mx?'top':''}"><i class="ph ph-${ic}" aria-hidden="true"></i><b>${d.sea[k]||0}</b>${l}</div>`).join('')}</div>`})():''}</div>`}
   const t=taste(u),fr=[...U].filter(([i])=>i!==me).map(([i,x])=>{const o=taste(x);return[i,x,t&&o?cos(t,o):null]}).sort((a,b)=>(b[2]??-1)-(a[2]??-1));
-  if(fr.length)h+=`<div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Arkadaş uyumu</h3><p class="muted" style="margin:0">Koku zevkiniz ne kadar benziyor?</p>${fr.map(([i,x,c])=>{const sh=(u.have||[]).filter(y=>(x.have||[]).includes(y)||(x.likes||[]).includes(y)).length;return`<div class="fr">${avatar(x)}<div class="fn"><b>${esc(x.name)}</b><small>${c==null?'Henüz yeterli beğeni yok':c>=.8?'Neredeyse ikiz zevk':c>=.6?'Çok benzer zevkler':c>=.4?'Ortak noktalarınız var':'Bambaşka zevkler'}${sh?` · ${sh} ortak parfüm`:''}</small></div><span class="fp">${c==null?'–':'%'+pct(c)}</span></div>`}).join('')}</div>`;
+  if(fr.length)h+=`<div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Arkadaş uyumu</h3><p class="muted" style="margin:0">Koku zevkiniz ne kadar benziyor?</p>${fr.map(([i,x,c])=>{const sh=(u.have||[]).filter(y=>(x.have||[]).includes(y)||(x.likes||[]).includes(y)).length;return`<div class="fr">${avatar(x)}<div class="fn"><b>${esc(x.name)}</b><small>${c==null?'Testi henüz çözmedi':c>=.8?'Neredeyse ikiz zevk':c>=.6?'Çok benzer zevkler':c>=.4?'Ortak noktalarınız var':'Bambaşka zevkler'}${sh?` · ${sh} ortak parfüm`:''}</small></div><span class="fp">${c==null?'–':'%'+pct(c)}</span></div>`}).join('')}</div>`;
   const B=u.budget||'ikisi';
-  h+=`<div class="pf-sec"><h3><i class="ph ph-wallet" aria-hidden="true"></i>Bütçe tercihi</h3><div class="seg" style="margin-top:10px">${[['bütçe','Muadil'],['ikisi','İkisi de'],['lüks','Orijinal']].map(([k,l])=>`<button class="${B===k?'on':''}" data-budget="${k}" aria-pressed="${B===k}">${l}</button>`).join('')}</div><div class="pf-cta"><button class="b" data-go="me"><i class="ph ph-heart" aria-hidden="true"></i>Alanım</button><button class="b p" data-go="you"><i class="ph ph-sparkle" aria-hidden="true"></i>Önerilerim</button></div></div>`;
+  h+=`<div class="pf-sec"><h3><i class="ph ph-wallet" aria-hidden="true"></i>Bütçe tercihi</h3><div class="seg" style="margin-top:10px">${[['bütçe','Muadil'],['ikisi','İkisi de'],['lüks','Orijinal']].map(([k,l])=>`<button class="${B===k?'on':''}" data-budget="${k}" aria-pressed="${B===k}">${l}</button>`).join('')}</div><div class="pf-cta"><button class="b" data-go="me"><i class="ph ph-heart" aria-hidden="true"></i>Alanım</button><button class="b p" data-qzjump="1"><i class="ph ph-sparkle" aria-hidden="true"></i>Önerilerim</button></div></div>`;
   h+=`<div class="pf-sec"><h3><i class="ph ph-swap" aria-hidden="true"></i>Profil değiştir</h3>${sw}${newForm}</div>`;
   h+=acctSec(u,lid)+'</div>';
   keep(el,()=>el.innerHTML=h);
@@ -616,7 +623,7 @@ function renderOpen(){
   const acc=Object.entries(q.accords||{}).sort((a,b)=>b[1]-a[1]),v=ak(p);
   $('dbrand').textContent=p.brand||'';
   let h=`<div class="dh${PH.has(open)?' ph':''}">${pic(open,p,1)}</div><div class="dt"><div><h2>${esc(p.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(p.kind||'')}${p.gender?' · '+esc(p.gender):''}${p.year?' · '+esc(p.year):''}${(p.aliases||[]).length?' · diğer adı: '+p.aliases.map(esc).join(', '):''}</p></div>${v?`<span class="pr">${tl(v.tl)}</span>`:''}</div>`;
-  if(t&&vecs.has(open))h+=`<p style="margin:8px 0 0"><span class="match" style="font-size:17px">%${pct(cos(t,vecs.get(open)))} uyum</span> <span class="muted">senin zevkine göre tahmin</span></p>`;
+  if(t&&vecs.has(open))h+=`<p style="margin:8px 0 0"><span class="match" style="font-size:17px">%${pct(fit(t,vecs.get(open)))} uyum</span> <span class="muted">test cevaplarına göre tahmin</span></p>`;
   h+=u?`<div class="marks">${[['likes','Beğendim','heart'],['dislikes','Beğenmedim','thumbs-down'],['want','İstiyorum','bookmark-simple'],['have','Bende var','check-circle']].map(([k,l,ic])=>`<button class="${has(k)?'on':''}" data-mark="${k}" aria-pressed="${has(k)}"><i class="${has(k)?'ph-fill':'ph'} ph-${ic}" aria-hidden="true"></i>${l}</button>`).join('')}</div>`:'<p class="note">İşaretlemek için profil seç.</p>';
   if(!hasProfile(q))h+=`<div class="note">Bu parfümün koku profili (akor/nota) henüz yok, o yüzden uyum ve benzerlik hesaplanamıyor. <button class="b" data-fill="${esc(open)}"><i class="ph ph-plus-circle" aria-hidden="true"></i>Koku profilini ekle</button></div>`;
   if(p.profileFrom)h+=`<p class="note">Koku profili orijinali <b>${esc(P.get(p.profileFrom)?.name)}</b> üzerinden hesaplanıyor.</p>`;
@@ -749,6 +756,143 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='wz-d')wz.dupes=e.target.checked});
 
+/* ---------- mevsim testi (sorularla kişisel öneri) ---------- */
+const QZ_SEA=[['ilkbahar','İlkbahar','flower-tulip'],['yaz','Yaz','sun'],['sonbahar','Sonbahar','leaf'],['kis','Kış','snowflake']];
+const QZ_INT=[['hafif','Yakından duyulsun','ten kokusu gibi, sadece yanına gelen alsın','feather'],['orta','Dengeli','yanından geçen fark etsin','drop-half'],['guclu','İz bıraksın','girdiğin odada kokun kalsın','wind']];
+const QZ_TIME=[['gunduz','Gündüz'],['gece','Gece'],['ikisi','İkisi de']];
+// her seçenek: anahtar, ad, açıklama, ikon, akorlar (0-100), notalar
+const QZ_M={
+ ilkbahar:{q:'İlkbaharda nasıl kokmak istersin?',o:[
+  ['cicek','Çiçek bahçesi','gül, yasemin, şakayık','flower',{'çiçeksi':90,'gül':50,'beyaz çiçekli':50},['gül','yasemin','şakayık']],
+  ['yesil','Yeşil ve taze','çimen, yaprak, adaçayı','plant',{'yeşil':90,'aromatik':60,'taze':60},['adaçayı','fesleğen','menekşe yaprağı']],
+  ['pudra','Temiz ve pudramsı','iris, misk, sabun gibi','sparkle',{'pudramsı':90,'miskli':80},['iris','misk','beyaz misk']],
+  ['meyve','Neşeli ve meyveli','armut, elma, frenk üzümü','cherries',{'meyvemsi':90,'taze':40,'narenciye':40},['armut','elma','frenk üzümü']],
+  ['odun','Hafif odunsu','sedir, vetiver, yumuşak odunlar','tree',{'odunsu':80,'aromatik':40,'narenciye':30},['sedir','vetiver']]],
+  n:['bergamot','neroli','portakal çiçeği','gül','yasemin','iris','menekşe','şakayık','armut','frenk üzümü','adaçayı','lavanta']},
+ yaz:{q:'Yazın nasıl bir his istersin?',o:[
+  ['dus','Duştan yeni çıkmış','temiz misk, sabun, ferahlık','shower',{'miskli':80,'taze':80,'pudramsı':40},['misk','beyaz misk']],
+  ['deniz','Deniz kenarı','tuzlu esinti, su, mineral','waves',{'deniz':100,'tuzlu':60,'mineral':50,'taze':50},['deniz notaları','ambroksan','tuz']],
+  ['narenciye','Buz gibi narenciye','limon, greyfurt, bergamot','orange-slice',{'narenciye':100,'taze':70,'taze baharatlı':30},['limon','greyfurt','bergamot','mandalina']],
+  ['tropik','Tatil ve tropik','ananas, hindistan cevizi, mango','island',{'tropik':90,'meyvemsi':70,'hindistan cevizi':60,'tatlı':30},['ananas','hindistan cevizi']],
+  ['aromatik','Nane ve aromatik','nane, lavanta, biberiye','plant',{'aromatik':90,'nane':60,'lavanta':50,'yeşil':40},['nane','lavanta','biberiye']]],
+  n:['bergamot','limon','greyfurt','mandalina','nane','deniz notaları','ambroksan','ananas','hindistan cevizi','zencefil','neroli','lavanta']},
+ sonbahar:{q:'Sonbaharda hangi koku sana iyi gelir?',o:[
+  ['baharat','Sıcak baharatlar','tarçın, kakule, safran','pepper',{'sıcak baharatlı':100,'baharatlı':60,'amber':30},['tarçın','kakule','safran']],
+  ['deri','Deri ve tütün','deri ceket, tütün yaprağı','cigarette',{'deri':90,'tütün':80,'dumanlı':30},['deri','tütün']],
+  ['toprak','Odunsu ve topraksı','vetiver, paçuli, sedir','tree',{'odunsu':100,'topraksı':60,'paçuli':50},['vetiver','paçuli','sedir']],
+  ['gurme','Tatlı ve gurme','kahve, karamel, pralin','coffee',{'tatlı':90,'kahve':60,'karamel':50,'vanilya':40},['kahve','karamel','pralin']],
+  ['icki','İçkili ve meyveli','rom, konyak, erik','wine',{'içkili':100,'meyvemsi':40,'tatlı':40},['rom','konyak','erik']]],
+  n:['tarçın','kakule','safran','muskat','deri','tütün','kahve','vetiver','paçuli','rom','erik','elma']},
+ kis:{q:'Kışın hangi koku seni sarar?',o:[
+  ['vanilya','Vanilyalı battaniye','vanilya, tonka, sıcak ve tatlı','cookie',{'vanilya':100,'tatlı':80,'amber':40},['vanilya','tonka']],
+  ['amber','Amber ve reçine','amber, benzoin, labdanum','sun-dim',{'amber':100,'balsamik':70,'sıcak baharatlı':30},['amber','benzoin','labdanum']],
+  ['ud','Ud ve tütsü','ud, tütsü, dumanlı','flame',{'ud':100,'tütsü':70,'dumanlı':60,'odunsu':40},['ud','tütsü','günlük']],
+  ['tatli','Kış tatlısı','bal, pralin, kakao','cake',{'tatlı':100,'kakao':50,'bal':50,'karamel':40},['bal','pralin','kakao']],
+  ['odun','Kalın odunlar','sandal ağacı, sedir, kaşmir odunu','tree-evergreen',{'odunsu':100,'miskli':30,'amber':30},['sandal ağacı','kaşmir odunu','guaiac ağacı']]],
+  n:['vanilya','tonka','amber','ud','tütsü','benzoin','bal','pralin','sandal ağacı','tarçın','deri','labdanum']}};
+const QZ_N=['Seni tanıyalım','Sevmediklerin','İlkbahar','Yaz','Sonbahar','Kış'];
+const qzSea=(s)=>QZ_SEA.find(x=>x[0]===s);
+const nowSea=()=>{const m=new Date().getMonth();return m<2||m===11?'kis':m<5?'ilkbahar':m<8?'yaz':'sonbahar'};
+const qzBlank=()=>({g:null,int:null,avoid:[],s:Object.fromEntries(QZ_SEA.map(([k])=>[k,{skip:false,mood:[],notes:[],time:''}]))});
+let qz=null,qzStep=0,recSea=null,recN=8;
+function qzOk(a){return a&&a.s&&QZ_SEA.some(([k])=>{const x=a.s[k];return x&&!x.skip&&((x.mood||[]).length||(x.notes||[]).length)})}
+function qzRaw(a,s){const x=a?.s?.[s];if(!x||x.skip)return null;const acc={},nt=[...(x.notes||[])];
+  QZ_M[s].o.filter(o=>(x.mood||[]).includes(o[0])).forEach(o=>{for(const k in o[4])acc[k]=Math.max(acc[k]||0,o[4][k]);nt.push(...o[5])});
+  if(!Object.keys(acc).length&&!nt.length)return null;
+  const times=x.time==='gunduz'?['gündüz']:x.time==='gece'?['gece']:[];
+  const ns=[...new Set(nt)];return{acc,ns,times}}
+const qzC=new WeakMap();
+function qzVec(u,s){if(!u?.quiz)return null;let c=qzC.get(u);if(!c||c.v!==vecs){c={v:vecs};qzC.set(u,c)}
+  if(!(s in c)){const r=qzRaw(u.quiz,s);c[s]=r?vec({accords:r.acc,notes:{top:r.ns,mid:r.ns,base:[]},seasons:[qzSea(s)[1].toLocaleLowerCase('tr')],times:r.times}):null}
+  return c[s]}
+function qzTaste(u){if(!qzOk(u?.quiz))return null;let c=qzC.get(u);if(c&&c.v===vecs&&c.all!==undefined)return c.all;
+  const vs=QZ_SEA.map(([k])=>qzVec(u,k)).filter(Boolean),t={};vs.forEach(v=>add(t,v,1/vs.length));qzC.get(u).all=vs.length?t:null;return qzC.get(u).all}
+const WARM=['amber','vanilya','ud','tütün','deri','sıcak baharatlı','tatlı','balsamik','tütsü','içkili','kakao','kahve','dumanlı','karamel'],FRESH=['taze','narenciye','deniz','yeşil','aromatik','taze baharatlı','nane','tuzlu','mineral','lavanta'];
+function warmth(q){const a=q.accords||{};let w=0,f=0;WARM.forEach(k=>w+=+a[k]||0);FRESH.forEach(k=>f+=+a[k]||0);return w+f?w/(w+f):.5}
+function seaFit(q,s){const ss=(q.seasons||[]).map(norm);const w=warmth(q);
+  const inf=s==='yaz'?1-w:s==='kis'?w:s==='ilkbahar'?1-Math.abs(w-.3)*1.4:1-Math.abs(w-.7)*1.4;
+  if(!ss.length)return Math.max(0,inf);
+  const adj={ilkbahar:['yaz'],yaz:['ilkbahar'],sonbahar:['kis'],kis:['sonbahar']};
+  return ss.includes(s)?Math.max(.8,inf):adj[s].some(x=>ss.includes(x))?.35+.3*Math.max(0,inf):.1*Math.max(0,inf)}
+const HEAVY=['ud','amber','vanilya','tatlı','deri','tütün','balsamik','tütsü','sıcak baharatlı','içkili','dumanlı'],LIGHT=['taze','narenciye','deniz','miskli','pudramsı','yeşil','aromatik'];
+function intFit(q,p,i){if(!i||i==='orta')return .7;const a=q.accords||{};let h=0,l=0;HEAVY.forEach(k=>h+=+a[k]||0);LIGHT.forEach(k=>l+=+a[k]||0);
+  let x=h+l?h/(h+l):.5;if(/extrait|elixir|parfum\b|intense|absolu|oud/i.test(p.name||''))x=Math.min(1,x+.2);return i==='guclu'?x:1-x}
+function qzScore(u,s,id){const t=qzVec(u,s),v=vecs.get(id);if(!t||!v)return null;const p=P.get(id),q=prof(p),a=u.quiz,r=qzRaw(a,s);
+  const c=cos(t,v),sf=seaFit(q,s),it=intFit(q,p,a.int);let pen=0;for(const f of WZ_FAM.filter(f=>(a.avoid||[]).includes(f[0])))pen=Math.max(pen,famScore(q,f));
+  const sc=.6*Math.min(1,c/.65)+.25*sf+.15*it-.5*pen;
+  const pn=new Set([...(q.notes?.top||[]),...(q.notes?.mid||[]),...(q.notes?.base||[])].map(norm)),why=[];
+  const hit=r.ns.filter(n=>pn.has(norm(n))).slice(0,3);if(hit.length)why.push(hit.join(', '));
+  const top=Object.entries(q.accords||{}).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k])=>k);
+  const md=QZ_M[s].o.filter(o=>(a.s[s].mood||[]).includes(o[0])&&top.some(k=>k in o[4])).map(o=>o[1].toLocaleLowerCase('tr'));if(md.length)why.push(md.slice(0,2).join(', '));
+  if(sf>=.8)why.push(qzSea(s)[1].toLocaleLowerCase('tr')+' kokusu');
+  return{sc:Math.max(0,Math.min(1,sc)),why}}
+function qzRecs(u,s){const out=[],B=u.budget||'ikisi',have=new Set(u.have||[]),g=u.quiz.g||'';
+  for(const [id,p] of P){if(p.profileFrom||!vecs.has(id))continue;
+    const gg=p.gender||'';if(g&&gg&&!(gg===g||(g!=='unisex'&&gg==='unisex')))continue;
+    const r=qzScore(u,s,id);if(!r||r.sc<.2)continue;
+    const cl=[...new Set([...[...P].filter(([,x])=>x.profileFrom===id).map(([i])=>i),...dupesOf(id).map(d=>d.clone)])].filter(i=>P.has(i)&&i!==id);
+    if(have.has(id)||cl.some(i=>have.has(i)))continue;
+    const byP=(a,b)=>(priceOf(a)??1e9)-(priceOf(b)??1e9);cl.sort(byP);
+    if(B==='bütçe'&&cl.length)out.push({...r,id:cl[0],via:id});
+    else out.push({...r,id,alt:B==='ikisi'?cl[0]:null})}
+  return out.sort((a,b)=>b.sc-a.sc)}
+function qzSection(u){
+  const ok=qzOk(u.quiz);
+  if(!ok)return`<div class="pf-sec qz-cta" id="pf-rec"><h3><i class="ph ph-sun-horizon" aria-hidden="true"></i>Sana özel öneriler</h3><p class="muted" style="margin:4px 0 0">Önerileri elindeki parfümlere göre değil, cevaplarına göre çıkarıyoruz. Her mevsim için ne sevdiğini sor, sana o mevsime uygun parfümleri bulalım. Yaklaşık 2 dakika.</p><div class="qz-seas">${QZ_SEA.map(([,l,ic])=>`<span><i class="ph ph-${ic}" aria-hidden="true"></i>${l}</span>`).join('')}</div><div class="pf-cta"><button class="b p" data-qz="start"><i class="ph ph-play" aria-hidden="true"></i>Teste başla</button></div></div>`;
+  const live=QZ_SEA.filter(([k])=>qzVec(u,k));if(!recSea||!live.some(([k])=>k===recSea))recSea=live.some(([k])=>k===nowSea())?nowSea():live[0][0];
+  const rs=qzRecs(u,recSea),sh=rs.slice(0,recN);
+  let h=`<div class="pf-sec" id="pf-rec"><h3><i class="ph ph-sun-horizon" aria-hidden="true"></i>Mevsimlik önerilerin</h3><p class="muted" style="margin:4px 0 10px">Cevaplarına göre. ${u.budget==='bütçe'?'Bütçe tercihin “Muadil”, muadili olanlar muadiliyle geliyor.':u.budget==='lüks'?'Bütçe tercihin “Orijinal”.':'Muadili olanların altında en ucuz muadili yazıyor.'}</p>
+  <div class="seg qz-tabs" role="tablist">${QZ_SEA.map(([k,l,ic])=>{const on=k===recSea,d=!qzVec(u,k);return`<button role="tab" class="${on?'on':''}" data-rsea="${k}" aria-selected="${on}" ${d?'disabled title="Bu mevsimi atladın"':''}><i class="ph ph-${ic}" aria-hidden="true"></i> ${l}</button>`}).join('')}</div>`;
+  h+=sh.length?`<div class="grid" style="margin-top:12px">${sh.map(r=>{const alt=r.alt&&P.get(r.alt),ap=alt&&priceOf(r.alt);
+    return card(r.id,`<span class="match">%${pct(r.sc)} uygun</span>${r.via?` · <b>${esc(P.get(r.via).name)}</b> muadili`:''}${r.why.length?`<div class="why">${esc(r.why.join(' · '))}</div>`:''}${alt?`<div class="why">Muadili: ${esc(alt.name)}${ap?' · '+tl(ap):''}</div>`:''}`,1)}).join('')}</div>`:'<p class="note">Bu mevsim için uygun parfüm bulamadım. Cevaplarını biraz genişletmeyi dene.</p>';
+  if(rs.length>recN)h+=`<div class="pf-cta"><button class="b" data-qz="more"><i class="ph ph-caret-down" aria-hidden="true"></i>Daha fazla göster</button></div>`;
+  h+=`<div class="pf-cta"><button class="b" data-qz="edit"><i class="ph ph-pencil-simple" aria-hidden="true"></i>Cevaplarımı değiştir</button></div>`;
+  return h+'</div>'}
+function renderQuiz(el){
+  const st=qzStep,a=qz,ico=n=>`<i class="ph ph-${n}" aria-hidden="true"></i>`,CK='<i class="ph-fill ph-check-circle chk" aria-hidden="true"></i>';
+  let h=`<div class="wz-head"><span class="muted">Adım ${st+1} / ${QZ_N.length} · ${QZ_N[st]}</span><div class="prog"><i style="width:${(st+1)/QZ_N.length*100}%"></i></div></div>`;
+  const last=st===QZ_N.length-1;
+  const nav=(ok=true)=>`<div class="wz-nav"><button class="b" data-qz="${st?'back':'cancel'}">${st?'<i class="ph ph-arrow-left" aria-hidden="true"></i>Geri':'Vazgeç'}</button><button class="b p" data-qz="${last?'done':'next'}" ${ok?'':'disabled'}>${last?'Bitir ve önerileri gör':'Devam'}<i class="ph ph-${last?'check':'arrow-right'}" aria-hidden="true" style="margin-inline-start:6px"></i></button></div>`;
+  if(st===0)h+=`<h2 class="wz-q">Seni tanıyalım</h2><p class="muted">Kimin için parfüm arıyoruz?</p>
+    <div class="opts">${WZ_G.map(([k,l])=>`<button class="${a.g===k?'on':''}" data-qzg="${k}">${ico(WI.g[k])}<span>${l}</span>${CK}</button>`).join('')}</div>
+    <h3 class="qz-h">Kokun ne kadar duyulsun?</h3><div class="opts">${QZ_INT.map(([k,l,d,ic])=>`<button class="${a.int===k?'on':''}" data-qzi="${k}">${ico(ic)}<span>${l}<small>${d}</small></span>${CK}</button>`).join('')}</div>${nav(a.g!==null&&!!a.int)}`;
+  else if(st===1)h+=`<h2 class="wz-q">Sevmediğin kokular</h2><p class="muted">Hangi mevsim olursa olsun istemediğin kokulara dokun, bunlar önerilerden elenir. Hepsi olur diyorsan boş geç.</p>
+    <div class="opts">${WZ_FAM.map(([k,l,,ns])=>{const no=a.avoid.includes(k);return`<button class="${no?'no':''}" data-qza="${k}" aria-pressed="${no}">${ico(no?'x-circle':WI.f[k])}<span>${l}<small>${no?'istemiyorum · ':''}${ns.slice(0,3).join(', ')}</small></span></button>`}).join('')}</div>${nav()}`;
+  else{const [s,l,ic]=QZ_SEA[st-2],x=a.s[s],m=QZ_M[s];
+    h+=`<h2 class="wz-q">${ico(ic)} ${m.q}</h2>`;
+    h+=`<label class="qz-skip"><input type="checkbox" data-qzskip="${s}" ${x.skip?'checked':''}> ${l} mevsiminde parfüm kullanmıyorum, bu mevsimi atla</label>`;
+    if(!x.skip){h+=`<p class="muted">Birden fazla seçebilirsin.</p><div class="opts">${m.o.map(([k,ol,d,oi])=>`<button class="${x.mood.includes(k)?'on':''}" data-qzm="${k}">${ico(oi)}<span>${ol}<small>${d}</small></span>${CK}</button>`).join('')}</div>
+      <h3 class="qz-h">${l} için sevdiğin notalar</h3><p class="muted" style="margin-top:0">İstersen işaretle, bilmiyorsan geç.</p><div class="chips">${m.n.map(n=>`<button class="pill${x.notes.includes(n)?' l':''}" data-qzn="${esc(n)}" aria-pressed="${x.notes.includes(n)}">${esc(n)}</button>`).join('')}</div>
+      <h3 class="qz-h">${l} günlerinde en çok ne zaman sıkarsın?</h3><div class="seg">${QZ_TIME.map(([k,tl2])=>`<button class="${x.time===k?'on':''}" data-qzt="${k}" aria-pressed="${x.time===k}">${tl2}</button>`).join('')}</div>`}
+    const okS=x.skip||x.mood.length||x.notes.length;
+    if(last&&!qzOk(a)&&okS)h+=`<p class="note">Önerebilmem için en az bir mevsimde bir seçim yapman gerekiyor.</p>`;
+    h+=nav(okS&&(!last||qzOk(a)))}
+  keep(el,()=>el.innerHTML=h)}
+document.addEventListener('click',async e=>{const g=k=>e.target.closest('[data-'+k+']');let x;
+  if(x=g('rsea')){recSea=x.dataset.rsea;recN=8;renderPeople();return}
+  if(x=g('qzjump')){document.getElementById('pf-rec')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(!g('qz')&&!qz)return;
+  const cur=qz&&qzStep>=2?qz.s[QZ_SEA[qzStep-2][0]]:null;
+  if(x=g('qzg'))qz.g=x.dataset.qzg;
+  else if(x=g('qzi'))qz.int=x.dataset.qzi;
+  else if(x=g('qza'))qz.avoid=tog(qz.avoid,x.dataset.qza);
+  else if((x=g('qzm'))&&cur)cur.mood=tog(cur.mood,x.dataset.qzm);
+  else if((x=g('qzn'))&&cur)cur.notes=tog(cur.notes,x.dataset.qzn);
+  else if((x=g('qzt'))&&cur)cur.time=cur.time===x.dataset.qzt?'':x.dataset.qzt;
+  else if(x=g('qz')){const a=x.dataset.qz,u=U.get(me);
+    if(a==='start'||a==='edit'){const o=u?.quiz;qz=qzBlank();if(o){qz.g=o.g??null;qz.int=o.int||null;qz.avoid=[...(o.avoid||[])];QZ_SEA.forEach(([k])=>{const y=o.s?.[k];if(y)qz.s[k]={skip:!!y.skip,mood:[...(y.mood||[])],notes:[...(y.notes||[])],time:y.time||''}})}qzStep=0}
+    else if(a==='more'){recN+=8;renderPeople();return}
+    else if(a==='cancel'){qz=null}
+    else if(a==='back')qzStep=Math.max(0,qzStep-1);
+    else if(a==='next')qzStep=Math.min(QZ_N.length-1,qzStep+1);
+    else if(a==='done'&&u){const q={...qz,at:new Date().toISOString(),v:1};x.disabled=true;
+      if(await save('profiles/'+me,{quiz:q},true)){qzC.delete(u);u.quiz=q;qz=null;recSea=null;recN=8;renderPeople();toTop();setTimeout(()=>document.getElementById('pf-rec')?.scrollIntoView({block:'start'}),60);return}
+      x.disabled=false;return}
+    renderPeople();toTop();return}
+  else return;
+  renderPeople()});
+document.addEventListener('change',e=>{const s=e.target.dataset?.qzskip;if(s&&qz){qz.s[s].skip=e.target.checked;renderPeople()}});
+
 /* ---------- kişisel alan ---------- */
 function renderMe(){
   const u=U.get(me),el=$('t-me');
@@ -860,7 +1004,7 @@ document.addEventListener('click',async e=>{
     $('a-name').value=p.name||'';$('a-brand').value=p.brand||'';$('a-kind').value=p.kind||'orijinal';if(p.gender)$('a-gender').value=p.gender;
     $('a-msg').textContent=`“${p.name}” için akor ve notaları yazıp Kaydet'e bas.`;open=null;renderOpen();document.querySelector('nav button[data-t="add"]').click();$('a-acc').focus();return}
   const pk=e.target.closest('[data-pick]');if(pk){pick(pk.dataset.pick);return}
-  const bg=e.target.closest('[data-budget]');if(bg&&me){const u=U.get(me);if(u){u.budget=bg.dataset.budget;renderYou()}await save('profiles/'+me,{budget:bg.dataset.budget},true);return}
+  const bg=e.target.closest('[data-budget]');if(bg&&me){const u=U.get(me);if(u){u.budget=bg.dataset.budget;renderYou();renderPeople()}await save('profiles/'+me,{budget:bg.dataset.budget},true);return}
   const mk=e.target.closest('[data-mark]');if(mk&&me&&open){
     const u=U.get(me),k=mk.dataset.mark,cur=new Set(u[k]||[]);const on=!cur.has(open);on?cur.add(open):cur.delete(open);
     const upd={[k]:[...cur]};if(on&&k==='likes')upd.dislikes=(u.dislikes||[]).filter(x=>x!==open);if(on&&k==='dislikes')upd.likes=(u.likes||[]).filter(x=>x!==open);
