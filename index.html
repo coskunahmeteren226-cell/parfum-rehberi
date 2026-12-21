@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6efe6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a1310" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13070d" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -14,14 +14,13 @@
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
 <style>
-#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#f6efe6;color:#2a1d15;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){#gate{background:#1a1310;color:#f3e7da}#gate input{background:#2a201b;color:#f3e7da;border-color:#5a4535}}
-#gate .box{max-width:340px;width:100%;text-align:center}
-#gate h1{font:600 26px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 8px}
-#gate p{margin:0 0 18px;opacity:.75}
-#gate input{width:100%;box-sizing:border-box;font-size:18px;padding:12px 14px;border:1px solid #d8c6b2;border-radius:12px;background:#fff;text-align:center;letter-spacing:.08em}
-#gate button{margin-top:12px;width:100%;font-size:17px;padding:12px;border:0;border-radius:12px;background:#a8683a;color:#fff;font-weight:600}
-#gate .err{color:#b3402a;min-height:1.4em;margin-top:10px;font-size:14px}
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:#4c1126;color:#fff;font:400 18px/1.45 'Jost','Avenir Next',system-ui,sans-serif}
+#gate .box{display:block;max-width:360px;width:100%;text-align:center}
+#gate h1{font:500 46px/1.04 'Bodoni Moda',Didot,Georgia,serif;letter-spacing:-.015em;margin:0 0 14px;color:#fff}
+#gate p{margin:0 0 24px;color:#e6d3db}
+#gate input{width:100%;box-sizing:border-box;font-size:20px;min-height:56px;padding:12px 18px;border:0;border-radius:99px;background:#dfe9ee;color:#1f0a15;text-align:center;letter-spacing:.06em}
+#gate button{margin-top:12px;width:100%;font:500 18px 'Jost',system-ui,sans-serif;min-height:56px;border:0;border-radius:99px;background:#fff;color:#4c1126;cursor:pointer}
+#gate .err{color:#ffc2cf;min-height:1.4em;margin-top:12px;font-size:16px}
 </style>
 <script>
 /* Claude yerine Firebase: sayfanın beklediği claude.use('db'|'user') arayüzü.
@@ -64,238 +63,277 @@
 })();
 </script>
 <title>Parfüm rehberi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6efe6,#1a1310);--card:light-dark(#efe4d5,#261d17);--card2:light-dark(#fbf6ef,#211913);--ink:light-dark(#2a1d14,#f3e9dd);--mute:light-dark(#7a6553,#b3a08c);--line:light-dark(#e2d3bf,#3a2d23);--acc:light-dark(#b8783d,#c98b4e);--accink:#fff;--acc2:light-dark(#95592a,#dca46c);--soft:light-dark(#ead9c3,#33261c);--good:light-dark(#4f7a3a,#9cc77f);--bad:light-dark(#a33d2e,#e8907f);--bar:light-dark(#f6efe6e6,#1a1310e6);--serif:'Source Serif 4',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13070d);--card:light-dark(#f4f7f9,#211018);--card2:light-dark(#fff,#2b1721);--ink:light-dark(#1f0a15,#f5edf0);--mute:light-dark(#6b5b64,#b9a7af);--line:light-dark(#dfe5ea,#3d2733);--acc:light-dark(#661b38,#97355b);--accink:#fff;--acc2:light-dark(#7a2246,#eba3bd);--soft:light-dark(#e5eef2,#35212b);--tile:light-dark(#eaf1f4,#dde8ec);--good:light-dark(#2f6b4a,#8fd0ab);--bad:light-dark(#b02a2a,#ff9d92);--wine:#4c1126;--serif:'Bodoni Moda','Bodoni 72',Didot,Georgia,serif;--sans:'Jost','Avenir Next',system-ui,sans-serif;--bar:calc(84px + env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-a{color:var(--acc2)}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
-.hd{background:var(--bg);padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
-.hd .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 10px}
-.chip{font:600 13px var(--sans);color:var(--acc2);background:var(--soft);padding:5px 10px;border-radius:6px}
-.who{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 4px 0 12px;min-height:40px}
-.who i{color:var(--acc2);font-size:20px}
-.who select{border:0;background:none;min-height:38px;padding:4px 6px;width:auto;max-width:9.5em;font-weight:600;color:var(--ink)}
-.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:12px}
-.srch i{color:var(--mute);font-size:19px}
-.srch input{border:0;background:none;padding:10px 0;min-height:44px}
-h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
-h1{font-size:clamp(30px,8vw,40px);line-height:1.1;margin:22px 0 6px}
-h2{font-size:24px;line-height:1.15;margin:26px 0 12px}
-h3{font:600 17px/1.3 var(--sans);margin:20px 0 8px}
-main{padding:0 0 30px}
-select,input,textarea{font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);min-height:44px;width:100%}
-input:focus,select:focus{outline:none;border-color:var(--acc)}
-button.b{font:600 15px var(--sans);padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:disabled{opacity:.45}
-button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;font-variation-settings:'opsz' 20;font-variant-ligatures:no-common-ligatures;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(var(--bar) + 14px)}
+a{color:var(--acc2);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+main{padding-bottom:30px}
+h1,h2,.wz-q{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,9.4vw,60px);line-height:1.04;margin:0}
+h2{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:34px 0 14px}
+h3{font:500 20px/1.25 var(--sans);margin:28px 0 10px}
 .ph,.ph-fill{font-size:1.15em;line-height:1}
-/* alt sekme çubuğu (iPhone) */
-nav.tabs{position:fixed;inset:auto 0 0 0;z-index:6;display:flex;justify-content:space-around;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
-nav.tabs button{flex:1;display:grid;justify-items:center;gap:2px;background:none;border:0;color:var(--mute);font:500 11px var(--sans);padding:6px 2px;min-height:50px;cursor:pointer}
-nav.tabs button i{font-size:25px}
-nav.tabs button[aria-selected=true]{color:var(--acc2)}
-nav.tabs .sec{display:none}
-@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;inset:auto;justify-content:flex-start;gap:4px;max-width:1100px;margin:0 auto;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 18px}
- nav.tabs button{flex:none;display:flex;gap:6px;font-size:15px;padding:10px 12px;border-bottom:2px solid transparent;border-radius:0}nav.tabs button i{font-size:19px}nav.tabs button[aria-selected=true]{border-color:var(--acc)}nav.tabs .sec{display:flex}.catx{display:none}
- .navw{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}nav.tabs{position:static}}
-/* kartlar */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;display:flex;gap:14px;align-items:stretch;position:relative}
-.th{flex:0 0 84px;border-radius:12px;background:linear-gradient(160deg,var(--card2),var(--soft));display:grid;place-items:center;overflow:hidden}
-.th svg{width:46px;height:auto}
-.th.ph,.dh.ph{background:radial-gradient(ellipse at 50% 35%,#fff,#f3ebe1 80%)}.th.ph{min-height:104px;padding:6px}.th img{width:100%;height:100%;max-height:118px;object-fit:contain;mix-blend-mode:multiply}
-.dh.ph{height:320px}.dh img{height:290px;width:100%;object-fit:contain;mix-blend-mode:multiply}
-.cb{display:flex;flex-direction:column;gap:2px;flex:1;padding-right:22px}
-.card .n{font:600 19px/1.2 var(--serif)}
-.card .br{color:var(--mute);font-size:13px}
-.card .pr{font-weight:600;font-size:16px;margin-top:4px}
-.card .bm{position:absolute;top:12px;right:12px;color:var(--mute)}.card .bm.on{color:var(--acc2)}
-.card .ex{font-size:13px;color:var(--mute)}
-.pill{display:inline-flex;align-items:center;gap:3px;font:500 13px var(--sans);padding:4px 10px;border-radius:99px;border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--ink);background:var(--card2);cursor:pointer;min-height:32px}
-.pill.l{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pill.c{color:var(--acc2);border-color:var(--acc2);background:none}
-.pill.okp{color:var(--good);border-color:var(--good)}
-.match{font-weight:600;color:var(--acc2);font-size:14px}
+.muted{color:var(--mute);font-size:15px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}@media(min-width:560px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}.ccard{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;min-height:112px;font:inherit;transition:transform .15s,border-color .15s}.ccard:active{transform:scale(.97)}.ccard:hover{border-color:var(--acc)}.ccard .ci{width:46px;height:46px;border-radius:13px;background:var(--card2);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.ccard svg{width:32px;height:32px;fill:none;stroke:var(--acc2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ccard svg .f{fill:color-mix(in srgb,var(--acc) 38%,transparent)}.ccard svg .d{fill:var(--acc2);stroke:none}.ccard b{font:600 16px/1.15 var(--serif);margin-top:auto}.ccard small{font-size:12px;color:var(--mute);margin-top:-8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hfil{display:grid;gap:10px;margin:4px 0 6px}.hfil .srch.hs{display:flex;max-width:none;margin:0}.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hsorts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0;align-items:center}.hsorts::-webkit-scrollbar{display:none}.hsl{flex:none;display:inline-flex;align-items:center;gap:4px;font:700 13px var(--sans);color:var(--ink);margin-right:2px}.hso{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 13px var(--sans);cursor:pointer;white-space:nowrap}.hso.on{background:var(--acc2);border-color:var(--acc2);color:#fff}.hso[hidden]{display:none}.hrow:has(#hclear[hidden]){display:none}#hmore{text-align:center;margin:16px 0}#hall{scroll-margin-top:70px}.ccard.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:none;font:600 14px var(--sans);color:var(--mute);border-radius:9px;min-height:38px;cursor:pointer}.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 1px 3px #0002}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
-.bar>span:nth-child(2){height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:4px;background:var(--acc)}
-.dupe{border-top:1px solid var(--line);padding:12px 0}
-.lv{font-size:13px;color:var(--acc2);font-weight:600}
-.muted{color:var(--mute);font-size:14px}
-.ok{display:inline-flex;align-items:center;gap:3px;color:var(--good);font-weight:600;font-size:13px}
-.note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
-form{display:grid;gap:12px;max-width:640px}
-label{font-weight:600;font-size:14px;display:grid;gap:5px}
-#status{font-size:14px;color:var(--mute);padding:8px 0}
-.chips{display:flex;flex-wrap:wrap}
-/* detay sayfası */
-html{overflow-x:clip}
-#ov{position:fixed;inset:0;background:#0007;display:none;justify-content:center;z-index:8;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#status{font-size:15px;color:var(--mute);padding:10px 0}
+.note{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;margin:14px 0}
+.ok{display:inline-flex;align-items:center;gap:3px;color:var(--good);font-weight:500;font-size:14px}
+
+/* üst bölüm */
+.hd .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:8px}
+.mark{font:500 24px/1 var(--serif);letter-spacing:-.02em;color:var(--ink);background:none;border:0;padding:10px 0;cursor:pointer;white-space:nowrap}
+.who{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:0 6px 0 12px;min-height:44px}
+.who i{color:var(--acc2);font-size:21px}
+.who select{border:0;background:none;min-height:42px;padding:4px 2px;width:auto;max-width:8.5em;font-weight:500;color:var(--ink)}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:8px}
+body:not([data-tab=you]):not([data-tab=cat]) .find{display:none}
+.srch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid transparent;border-radius:99px;padding:0 18px}
+.srch:focus-within{border-color:var(--acc2)}
+.srch i{color:var(--mute);font-size:20px}
+.srch input{border:0;background:none;padding:10px 0;min-height:48px;outline:none}
+
+/* formlar ve düğmeler */
+select,input,textarea{font:400 17px var(--sans);padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);min-height:48px;width:100%}
+input::placeholder{color:var(--mute);opacity:1}
+input:focus,select:focus{outline:none;border-color:var(--acc2)}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--acc)}
+form{display:grid;gap:14px;max-width:640px}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+button{-webkit-tap-highlight-color:transparent}
+button.b{font:500 16px var(--sans);padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
+button.b:hover{border-color:var(--acc2)}
+button.b.p{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+button.b.p:hover{background:color-mix(in srgb,var(--acc) 86%,#fff)}
+button.b.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.wd:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.srch input:focus-visible{outline:none}
+.pill{display:inline-flex;align-items:center;gap:5px;font:400 15px var(--sans);padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);background:var(--card2);cursor:pointer;min-height:40px}
+.pill.l{background:var(--acc);color:#fff;border-color:var(--acc)}
+.seg{display:flex;background:var(--card);border-radius:99px;padding:4px;gap:2px}
+.seg button{flex:1;border:0;background:none;font:500 15px var(--sans);color:var(--mute);border-radius:99px;min-height:44px;padding:0 10px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+
+/* alt çubuk: telefonda yüzen, bilgisayarda üstte */
+nav.tabs{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 24px));margin-left:calc(min(430px,100vw - 24px) / -2);z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--wine);border-radius:26px;padding:6px;box-shadow:0 14px 34px #2e091659,0 0 0 1px #ffffff14}
+nav.tabs:before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:20px;background:#dfe9ee;transform:translateX(calc(var(--i,0) * 100%));transition:transform .38s cubic-bezier(.3,1.25,.5,1)}
+nav.tabs[data-i="-1"]:before{opacity:0}
+nav.tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;background:none;border:0;color:#e6d3db;font:500 13px/1.1 var(--sans);min-height:54px;padding:4px 0;border-radius:20px;cursor:pointer;transition:color .2s}
+nav.tabs button i{font-size:23px}
+nav.tabs button[aria-selected=true]{color:#4c1126}
+nav.tabs .sec{display:none}
+@media(min-width:900px){
+ body{padding-bottom:0}
+ .hd .top{padding-block:16px 10px}.mark{font-size:30px}
+ nav.tabs{position:relative;left:auto;bottom:auto;margin:0;width:560px;border-radius:99px;box-shadow:none;padding:5px}
+ nav.tabs:before{top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 5);border-radius:99px}
+ nav.tabs button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;min-height:44px;border-radius:99px}nav.tabs button i{font-size:19px}
+}
+
+/* keşfet: koku çarkı */
+.hero{display:grid;gap:14px;padding-top:12px}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:44ch}
+.hero .go{display:none}
+.wheel{display:block;width:min(100%,460px);margin:0 auto;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.wd,.hub{cursor:pointer;outline:none!important}.wd:focus-visible path.s,.hub:focus-visible circle{stroke:var(--acc2);stroke-width:4}
+.wd g{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.wd path.s{stroke:var(--bg);stroke-width:3;stroke-linejoin:round}
+.wd text{font:500 13.5px var(--sans);text-anchor:middle;pointer-events:none}
+.wd svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wd svg .f{fill:currentColor;fill-opacity:.2}.wd svg .d{fill:currentColor;stroke:none}
+.wheel.sel .wd:not(.on){opacity:.42}.wd{transition:opacity .25s}
+@media(hover:hover){.wd:hover g{transform:translate(calc(var(--x)*5px),calc(var(--y)*5px))}}
+.wd.on g{transform:translate(calc(var(--x)*9px),calc(var(--y)*9px))}
+.hub{cursor:pointer}.hub circle{fill:var(--bg)}
+.hub text{text-anchor:middle;fill:var(--ink)}.hub .a{font:500 36px var(--serif)}.hub .a.w{font-size:24px}.hub .c{font:400 14px var(--sans);fill:var(--mute)}
+.scale{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--mute);margin:2px 0 0}
+.scale i{width:min(180px,40vw);height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ramp))}
+@media(prefers-reduced-motion:no-preference){.wheel.in .wd{animation:petal .6s cubic-bezier(.2,.9,.3,1.1) backwards var(--d)}@keyframes petal{from{opacity:0;transform:rotate(-50deg) scale(.6)}}}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px;padding-block:14px 20px}.hero p{font-size:20px;margin-top:20px}.hero .go{display:flex;gap:10px;margin-top:28px}.wheel{width:min(100%,570px)}.hero .scale{justify-content:flex-start;margin-top:34px}}
+@media(max-width:899px){.hero .scale{grid-row:3}.hero>div:first-child{display:contents}.hero h1{grid-row:1}.hero p{display:none}.wheel{grid-row:2}}
+
+/* muadil bandı */
+.band{margin:34px calc(50% - 50vw) 0;padding:30px max(18px,calc(50vw - 602px)) 32px;background:var(--wine);color:#fff}
+.band h2{margin:0;color:#fff}.band>p{margin:6px 0 18px;color:#e6d3db;max-width:52ch}
+.shelf{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.shelf::-webkit-scrollbar{display:none}
+.shelf>*{flex:none;scroll-snap-align:start}
+.band .shelf{margin-inline:calc(-1*max(18px,50vw - 602px));padding-inline:max(18px,calc(50vw - 602px));scroll-padding-inline:max(18px,calc(50vw - 602px))}
+.pair{width:min(306px,82vw);background:#dfe9ee;color:#1f0a15;border:0;border-radius:22px;padding:14px;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;position:relative}
+.pair .pi{height:158px;display:grid;place-items:center;isolation:isolate;background:#dfe9ee}.pair .pi img{max-width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}.pair .pi svg{height:120px}
+.pair .ar{position:absolute;left:50%;top:76px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#4c1126;color:#fff;display:grid;place-items:center;font-size:18px;z-index:1}
+.pair b{display:block;font:500 17px/1.2 var(--sans)}.pair small{display:block;font-size:14px;color:#5a4a53}
+.pair .pp{display:block;font:500 22px/1.2 var(--serif);margin-top:6px}.pair .lo .pp{color:#8a1f49}.pair .hi .pp{font-size:18px;color:#5a4a53}
+.pair>span{display:flex;flex-direction:column}.pair>span .pp{margin-top:auto;padding-top:6px}
+
+/* filtreler */
+.hfil{display:grid;gap:12px;margin:4px 0 6px}
+.hsorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 18px;margin-inline:-18px;align-items:center}.hsorts::-webkit-scrollbar{display:none}
+.hsl{display:none}
+.hso{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:400 15px var(--sans);cursor:pointer;white-space:nowrap}
+.hso i{color:var(--mute)}.hso.on{background:var(--soft);border-color:var(--acc2);color:var(--acc2);font-weight:500}.hso.on i{color:inherit}.hso[hidden]{display:none}
+#kindseg{max-width:460px}.wz-nav>span:empty{display:none}.hrow:has(#hclear[hidden]){display:none}
+#hmore{text-align:center;margin:22px 0}#hall{margin-top:0;padding-top:36px;scroll-margin-top:-54px}
+@media(min-width:900px){.hfil{grid-template-columns:340px minmax(0,1fr);align-items:center}.hrow{grid-column:1/-1}.hsorts{margin-inline:0;padding-inline:2px}}
+
+/* şişe kartları */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 7px),210px),1fr));gap:24px 14px}
+.card{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;display:flex;flex-direction:column;position:relative}
+.th{display:grid;place-items:center;aspect-ratio:4/5;border-radius:20px;background:var(--tile);overflow:hidden;position:relative;isolation:isolate}
+.th img{position:absolute;inset:0;width:100%;height:100%;padding:12% 11% 14%;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.th>svg{width:42%;height:auto}
+@media(hover:hover){.card:hover .th img{transform:scale(1.06)}}
+.card:active .th{opacity:.85}
+.cb{display:flex;flex-direction:column;padding-top:10px}
+.card .n{font:500 18px/1.2 var(--sans);overflow-wrap:anywhere}
+.card .br{color:var(--mute);font-size:15px;line-height:1.35}
+.card .st{display:flex;gap:2px;height:5px;margin:8px 0 4px;border-radius:5px;overflow:hidden}.card .st,.bars div,.dst{outline:1px solid light-dark(transparent,#ffffff30);outline-offset:-1px}.st i{display:block}
+.card .pr{font:500 18px/1.3 var(--sans);margin-top:4px}.card .pr .muted{font-size:14px;font-weight:400}
+.card .ex{font-size:14px;color:var(--mute);line-height:1.35;margin-top:4px}
+.card .bm{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:17px}
+.card .mt{position:absolute;left:10px;top:10px;background:#1f0a15;color:#fff;font:500 14px/1 var(--sans);padding:7px 10px;border-radius:99px}
+.match{font-weight:500;color:var(--acc2)}
+.why{font-size:14px;color:var(--mute);margin-top:2px}
+
+/* katalog: marka rafları */
+.az{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:0 14px}.az::-webkit-scrollbar{display:none}
+.az button{flex:none;min-width:44px;min-height:44px;border:0;background:none;font:500 22px var(--serif);color:var(--acc2);cursor:pointer;border-radius:12px}.az button:hover{background:var(--soft)}
+.bsec{padding-top:26px;scroll-margin-top:-26px;contain-intrinsic-size:auto 380px;content-visibility:auto}
+.bsec h3{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font:500 27px/1.1 var(--serif)}.bsec h3 small{font:400 15px var(--sans);color:var(--mute)}
+.bsec h3 button{margin-left:auto;border:0;background:none;color:var(--acc2);font:500 15px var(--sans);min-height:44px;cursor:pointer;white-space:nowrap}
+.bsec .shelf{min-height:300px;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;align-items:flex-start}.bsec .shelf .card{width:clamp(148px,41vw,190px)}
+#cback{margin:0 0 14px}
+
+/* detay */
+#ov{position:fixed;inset:0;background:#1f0a15b3;display:none;justify-content:center;z-index:8;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 #ov.open{display:flex}
-#dlg{background:var(--bg);width:100%;max-width:620px;min-height:100%;height:max-content;align-self:flex-start;flex:none;position:relative;overflow-x:clip;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-@media(min-width:700px){#ov{padding:24px}#dlg{min-height:0;border-radius:20px;height:max-content}}
-.sbar{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:var(--bar);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.sbar #dbrand{text-align:center;font:600 17px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{background:none;border:0;color:var(--ink);width:44px;height:44px;display:grid;place-items:center;font-size:22px;cursor:pointer;border-radius:50%}
-#dc{padding:0 18px}
-.dh{margin:0 -18px;height:230px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,var(--card2),var(--soft) 75%)}
-.dh svg{height:170px;width:auto;filter:drop-shadow(0 14px 18px #3a24141f)}
-.dt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:16px}
-.dt h2{margin:0;font-size:30px}
-.dt .pr{font:600 22px var(--sans);white-space:nowrap}
-.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 4px}
-.marks button{display:grid;justify-items:center;gap:3px;font:500 12px var(--sans);padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:58px}
-.marks button i{font-size:22px}
-.marks button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.nt{width:100%;border-collapse:collapse;font-size:14px}.nt th{text-align:left;font-weight:600;padding:10px 10px 10px 0;width:6.5em;vertical-align:top}.nt td{text-align:right;padding:10px 0;color:var(--ink)}.nt tr+tr{border-top:1px solid var(--line)}
-.sug{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
-.sug .hd2{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}.sug .hd2 b{min-width:0;overflow-wrap:anywhere}
-.sug .hd2 b{font:600 17px var(--serif)}
-.tagc{font-size:12px;font-weight:600;color:var(--acc2);background:var(--soft);padding:3px 8px;border-radius:6px;white-space:normal;max-width:100%}
-.nt td{overflow-wrap:anywhere}#dc{overflow-wrap:anywhere}
-.sug .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.sug .ft button{font:600 13px var(--sans);background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer}
-.cta{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:620px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:3}
-.cta button{width:100%;min-height:52px;font-size:17px;border-radius:14px}
-/* sihirbaz */
-.wz-head{margin:18px 0 6px}.prog{height:6px;border-radius:3px;background:var(--soft);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .3s}
-.wz-q{font-size:clamp(28px,7vw,34px);margin:22px 0 6px}
-.sm-sub{margin:0 0 14px;font-size:14px}
-.sm{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.sm-r{display:flex;align-items:center;gap:14px;width:100%;padding:15px 14px 15px 16px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s;animation:smIn .4s both var(--d,0ms)}
-.sm-r:first-child{border-top:0}.sm-r:active{background:var(--soft)}
-@media(hover:hover){.sm-r:hover{background:var(--card2)}.sm-r:hover .sm-e{color:var(--acc2)}}
-.sm-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--acc2);font-size:19px}
-.sm-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
-.sm-l{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#dlg{background:var(--bg);width:100%;max-width:620px;min-height:100%;height:max-content;flex:none;position:relative;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.sbar{position:sticky;top:0;z-index:2;height:0}
+.sbar #dbrand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ib{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));background:#fff;border:0;color:#1f0a15;width:46px;height:46px;display:grid;place-items:center;font-size:21px;cursor:pointer;border-radius:50%;box-shadow:0 3px 14px #1f0a1526}
+#dc{overflow-wrap:anywhere}
+.dh{height:min(54vh,470px);background:var(--tile);display:grid;place-items:center;isolation:isolate;padding:calc(20px + env(safe-area-inset-top)) 24px 24px}
+.dh img{width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}.dh svg{height:70%;width:auto}
+.dst{display:flex;height:10px}.dst i{display:block}
+.db{padding:22px 18px 0}
+.db .bd{color:var(--mute);font-size:17px}
+.db h2{font-size:clamp(36px,10vw,50px);margin:2px 0 6px}
+.dp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:14px}.dp b{font:500 30px/1.1 var(--serif)}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 4px}
+.marks button{display:grid;justify-items:center;align-content:center;gap:5px;font:400 14px/1.15 var(--sans);padding:10px 2px;border-radius:18px;border:0;background:var(--card);color:var(--ink);cursor:pointer;min-height:72px}
+.marks button i{font-size:23px;color:var(--acc2)}.marks button.on{background:var(--acc);color:#fff}.marks button.on i{color:#fff}
+.pyr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 18px}
+.pyr i{display:block;min-height:74px}.pyr i:nth-of-type(1){clip-path:polygon(50% 0,66.7% 100%,33.3% 100%)}.pyr i:nth-of-type(2){clip-path:polygon(33.3% 0,66.7% 0,83.3% 100%,16.7% 100%)}.pyr i:nth-of-type(3){clip-path:polygon(16.7% 0,83.3% 0,100% 100%,0 100%)}
+.pyr div{align-self:center;padding:6px 0}.pyr small{display:block;color:var(--mute);font-size:14px}
+.bars{display:grid;gap:4px}.bars div{border-radius:10px;padding:8px 14px;min-width:max-content;font-weight:500;font-size:16px;line-height:1.3;display:flex;justify-content:space-between;gap:14px}.bars em{font-style:normal;font-weight:400}
+.sug{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;width:100%;background:var(--card);border:0;border-radius:20px;padding:10px;margin:10px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.sug .st2{height:116px;border-radius:14px;background:var(--tile);display:grid;place-items:center;isolation:isolate;overflow:hidden}.sug .st2 img{width:100%;height:116px;padding:8px;object-fit:contain;mix-blend-mode:multiply}.sug .st2 svg{height:80px}
+.sug .sx{display:flex;flex-direction:column;justify-content:center;gap:2px;padding-right:6px}.sug b.t{font:500 19px/1.2 var(--sans)}
+.lvb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:14px;color:var(--mute)}.lvd{display:inline-flex;gap:3px;vertical-align:middle}.lvd u{width:14px;height:6px;border-radius:3px;background:var(--line)}.lvd u.f{background:var(--acc2)}
+.db .shelf{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.db .shelf .card{width:138px}
+.dupe{border-top:1px solid var(--line);padding:12px 0}
+.cta{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:620px;padding:22px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 34%);z-index:3}
+.cta button.b{width:100%;min-height:56px;font-size:18px}
+@media(min-width:900px){#ov{padding:32px}#dlg{max-width:1080px;min-height:0;border-radius:28px;padding:0;margin:auto}#dc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.dl{border-radius:28px 0 0 28px;background:var(--tile)}.dh{position:sticky;top:0;height:min(calc(100vh - 80px),700px);padding:60px 40px;border-radius:28px 0 0 0}.dst{height:0}.db{padding:36px 36px 34px}.db .shelf{margin-inline:-36px;padding-inline:36px}.cta{position:static;transform:none;max-width:none;padding:18px 0 0;background:none}}
+
+/* sihirbaz + mevsim testi */
+.wz-head{margin:14px 0 0}.prog{height:8px;border-radius:9px;background:var(--soft);margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ramp)) 0 0/calc(100vw - 36px) 100%;transition:width .3s}
+.wz-q{font-size:clamp(32px,8.6vw,52px);line-height:1.06;margin:24px 0 8px}.wz-q i{color:var(--acc2)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 5px),230px),1fr));gap:10px;margin:18px 0}
+.opts button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left;padding:16px;border-radius:22px;border:2px solid transparent;background:var(--card);color:var(--ink);font:500 18px/1.2 var(--sans);min-height:128px;cursor:pointer;transition:background .15s,color .15s}
+.opts button>i:first-child{font-size:32px;color:var(--acc2)}
+.opts button span{margin-top:auto}.opts button small{display:block;font:400 14px/1.3 var(--sans);color:var(--mute);margin-top:4px}
+.opts button .chk{display:none;position:absolute;right:14px;top:14px;font-size:24px}
+@media(hover:hover){.opts button:hover{border-color:var(--soft)}}
+.opts button.on{background:var(--acc);color:#fff}.opts button.on>i,.opts button.on small{color:#fff}.opts button.on .chk{display:block}
+.opts button.no{background:none;border:2px dashed var(--bad);color:var(--bad)}.opts button.no>i:first-child,.opts button.no small{color:var(--bad)}
+.wz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;position:sticky;bottom:calc(var(--bar) + 2px);z-index:3}
+.wz-nav .b{min-height:56px;font-size:18px;box-shadow:0 6px 20px #1f0a1526}.wz-nav .p{flex:1}.wz-nav .b:disabled{opacity:1;background:var(--soft);border-color:var(--soft);color:var(--mute)}
+@media(min-width:900px){.wz-nav{bottom:16px;justify-content:flex-start}.wz-nav .p{flex:0 1 320px}.wz-nav>span:empty{display:none}.prog i{background-size:1204px 100%}}
+.sm-sub{margin:0 0 14px}
+.sm{background:var(--card);border-radius:22px;overflow:hidden;max-width:760px}
+.sm-r{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sm-r:first-child{border-top:0}.sm-r:hover{background:var(--soft)}
+.sm-i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--acc2);font-size:21px}
+.sm-b{flex:1;display:flex;flex-direction:column;gap:6px}.sm-l,.sm-sep{font:400 14px/1.2 var(--sans);color:var(--mute)}.sm-sep{flex-basis:100%;margin-top:4px}
 .sm-v{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sm-c{display:inline-flex;align-items:center;gap:5px;font:500 14px/1.25 var(--sans);padding:5px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
-.sm-c.e{color:var(--mute);background:none;border-style:dashed}
-.sm-c.no{color:var(--bad);background:none;border-color:color-mix(in srgb,var(--bad) 45%,transparent);text-decoration:line-through;text-decoration-thickness:1px}
-.sm-c.a{color:var(--acc2);background:none;border-color:color-mix(in srgb,var(--acc2) 50%,transparent)}
-.sm-sep{flex-basis:100%;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px}
-.sm-e{flex:none;display:inline-flex;align-items:center;gap:2px;font:500 13px var(--sans);color:var(--mute);transition:color .15s}
-@keyframes smIn{from{opacity:0;transform:translateY(6px)}}
-main{overflow-x:clip}
-@media(prefers-reduced-motion:reduce){.sm-r{animation:none}}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:16px 0}
-.opts button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px var(--sans);min-height:64px;cursor:pointer}
-.opts button>i:first-child{font-size:30px;color:var(--acc2);flex:none}
-.opts button span{flex:1}
-.opts button small{display:block;font:400 14px var(--sans);color:var(--mute);margin-top:2px}
-.opts button .chk{display:none;color:var(--acc);font-size:24px}
-.opts button.on{border-color:var(--acc);border-width:2px;background:var(--soft);color:var(--ink)}.opts button.on .chk{display:block}
-.opts button.no{border-color:var(--bad)}.opts button.no>i:first-child,.opts button.no span{color:var(--bad)}
-.wz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));padding:8px 0}
-.wz-nav .p{flex:1;min-height:52px;font-size:17px;border-radius:14px}
-@media(min-width:900px){.wz-nav{bottom:0}}
-.why{font-size:13px;color:var(--mute);margin-top:2px}
-@media(prefers-reduced-motion:no-preference){.card,.opts button{transition:transform .12s,border-color .15s}.card:active,.opts button:active{transform:scale(.98)}}
-#lgbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));pointer-events:none;--lg-fill:var(--acc)}
-#lgbar>*{pointer-events:auto}
-#lgbar .lg-tab-bar{--lg-tab-width:min(68px,calc((100vw - 32px) / 5))}
-#lgbar .lg-tab-icon i{font-size:25px}
-.lg #lgbar{display:flex}.lg nav.tabs{display:none}
-@media(min-width:900px){.lg #lgbar{display:none}.lg nav.tabs{display:flex}}
-.qz-h{font-size:18px;margin:22px 0 4px}
-.qz-skip{display:flex;gap:10px;align-items:center;font:500 15px var(--sans);margin:10px 0 4px;color:var(--mute)}.qz-skip input{width:auto;margin:0}
-.qz-seas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qz-seas span{display:inline-flex;align-items:center;gap:6px;font:500 14px var(--sans);padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--acc2)}
-.qz-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:13px}.qz-tabs button:disabled{opacity:.4;cursor:default}
-.wz-q i{color:var(--acc2)}
+.sm-c{font:500 15px/1.25 var(--sans);padding:5px 12px;border-radius:99px;background:var(--card2);max-width:100%;overflow-wrap:anywhere}
+.sm-c.e{color:var(--mute);background:none;padding-left:0;font-weight:400}.sm-c.no{color:var(--bad);text-decoration:line-through}.sm-c.a{color:var(--acc2)}
+.sm-e{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:14px;color:var(--mute)}
+.qz-h{margin:28px 0 4px}
+.qz-skip{display:flex;gap:10px;align-items:center;font:400 16px/1.3 var(--sans);margin:12px 0 4px;color:var(--mute)}.qz-skip input{flex:none;margin:0}
+.qz-seas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qz-seas span{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:7px 14px;border-radius:99px;background:var(--soft);color:var(--acc2)}
+.qz-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+@media(max-width:480px){.qz-tabs button{font-size:14px}.qz-tabs button i{display:none}}
+
 /* yazdıkça öneri */
 .acw{position:relative}[data-ac]{scroll-margin-top:14px}
-.acl{background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-top:6px;overflow:hidden;box-shadow:0 10px 28px #2a1d1422;font-weight:400}
-.aci{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;min-height:64px;cursor:pointer}
-.aci+.aci{border-top:1px solid var(--line)}
-.aci.act{background:var(--soft)}@media(hover:hover){.aci:hover{background:var(--soft)}}
-.aci .at{flex:0 0 46px;height:54px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff,#f3ebe1 80%)}
-.aci .at.nb{background:linear-gradient(160deg,var(--card),var(--soft))}
-.aci .at img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.aci .at svg{width:26px;height:auto}
-.aci .atx{flex:1;display:grid;gap:1px}
-.aci b{font:600 16px/1.2 var(--serif)}
-.aci small{color:var(--mute);font-size:13px;line-height:1.3}
-.aci .ad{font-size:24px;color:var(--acc2);flex:none}
-.acn{padding:12px 14px;color:var(--mute);font-size:14px}
+.acl{background:var(--card2);border:1px solid var(--line);border-radius:18px;margin-top:6px;overflow:hidden;box-shadow:0 14px 34px #1f0a1526;font-weight:400}
+.aci{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px 8px 8px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;min-height:68px;cursor:pointer}
+.aci+.aci{border-top:1px solid var(--line)}.aci.act{background:var(--soft)}@media(hover:hover){.aci:hover{background:var(--soft)}}
+.aci .at{flex:0 0 50px;height:58px;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:var(--tile);isolation:isolate}
+.aci .at img{width:100%;height:100%;padding:4px;object-fit:contain;mix-blend-mode:multiply}.aci .at svg{width:26px;height:auto}
+.aci .atx{flex:1;display:grid;gap:1px}.aci b{font:500 17px/1.2 var(--sans)}.aci small{color:var(--mute);font-size:14px;line-height:1.3}
+.aci .ad{font-size:24px;color:var(--acc2);flex:none}.acn{padding:14px;color:var(--mute);font-size:15px}
 
 /* profil */
-.pf{padding-top:14px}
-.pf-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#fbf3ea;background:radial-gradient(120% 90% at 100% 0%,var(--h2,#c98b4e) 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,var(--h3,#7d5530) 0%,transparent 60%),linear-gradient(160deg,#3a2619,#1d1410);box-shadow:0 18px 40px #1a100a33}
-.pf-hero:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:overlay}
-.pf-top{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-.av{--sz:84px;display:inline-block;box-sizing:border-box;width:var(--sz);height:var(--sz);flex:none;border-radius:50%;padding:4px;background:var(--ring,conic-gradient(#c98b4e,#7d5530,#c98b4e));position:relative}
-.av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(150deg,#4a3123,#21160f);color:#fbefe0;font:600 calc(var(--sz)*.36) var(--serif);border:3px solid #1d1410}
-@media(prefers-reduced-motion:no-preference){.pf-hero .av{animation:aura 9s linear infinite}@keyframes aura{to{filter:hue-rotate(0deg)}}.pf-hero .av:before{content:"";position:absolute;inset:-6px;border-radius:50%;background:inherit;filter:blur(12px);opacity:.55;z-index:-1;animation:pulse 4s ease-in-out infinite}@keyframes pulse{50%{opacity:.25;transform:scale(.94)}}}
-.pf-id{min-width:0}
-.pf-id h1{margin:0;font-size:30px;color:#fff;overflow-wrap:anywhere}
-.pf-per{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#f0c894;margin-top:2px}
-.pf-desc{font-size:14px;color:#e8d8c6;margin:12px 0 0;position:relative;z-index:1}
-.pf-acc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:500 12px var(--sans);color:#f3e6d6;background:#ffffff1a;border:1px solid #ffffff26;padding:4px 10px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pf-acc i{color:#9fdc8a}
-.pf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px;position:relative;z-index:1}
-.pf-stats div{background:#ffffff14;border:1px solid #ffffff1f;border-radius:16px;padding:10px 6px;text-align:center;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.pf-stats b{display:block;font:600 22px/1.1 var(--serif);color:#fff}
-.pf-stats small{font-size:11px;color:#d9c6b1}
-.pf-sec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
-.pf-sec h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:600 19px var(--serif)}
-.pf-sec h3 i{color:var(--acc2)}
-.dna{display:flex;gap:18px;align-items:center;margin-top:10px}
-.donut{flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-items:center}
-.donut span{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font:600 13px/1.15 var(--sans);color:var(--mute)}
-.donut b{display:block;font:600 22px var(--serif);color:var(--ink)}
-.lg2{flex:1;display:grid;gap:7px}
-.lg2 div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;font-size:14px}
-.lg2 i{width:12px;height:12px;border-radius:4px}
-.lg2 em{font-style:normal;color:var(--mute);font-size:13px}
-.nts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.nts span{font:500 13px var(--sans);padding:5px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
-.nts span b{color:var(--acc2);margin-left:4px;font-weight:600}
-.sea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.sea div{border-radius:14px;padding:10px 4px;text-align:center;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--mute)}
-.sea div i{display:block;font-size:24px;color:var(--acc2);margin-bottom:2px}
-.sea div.top{border-color:var(--acc);background:var(--soft);color:var(--ink)}
-.sea b{display:block;font:600 15px var(--sans);color:var(--ink)}
-.fr{display:flex;align-items:center;gap:12px;padding:10px 0}.fr+.fr{border-top:1px solid var(--line)}
-.fr .av{--sz:44px;padding:2px}.fr .av>span{border-width:2px}
-.fr .fn{flex:1;min-width:0}.fr .fn b{display:block}.fr .fn small{color:var(--mute);font-size:13px}
-.fr .fp{font:600 20px var(--serif);color:var(--acc2)}
-.sw{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}.sw::-webkit-scrollbar{display:none}
-.sw button{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--ink);font:500 13px var(--sans);cursor:pointer;width:72px;padding:0}
-.sw button .av{--sz:64px;opacity:.75;transition:opacity .2s,transform .2s}.sw button.on .av{opacity:1;transform:scale(1.04)}
-.sw button.on{font-weight:700;color:var(--acc2)}
-.sw .nw{width:64px;height:64px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:26px;color:var(--acc2)}
-.sw small{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.sw .lk{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:12px;border:2px solid var(--card);z-index:1}
-.lgn{display:grid;gap:8px;margin-top:12px}
-.lgn div{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:15px}
-.lgn div i{font-size:22px}
-.lgn div small{margin-left:auto;font-weight:500;color:var(--good);display:flex;align-items:center;gap:4px}
-.pf-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pf-cta .b{flex:1}
-.pf form[hidden]{display:none}.sw button>span{display:block}
-.pf-empty{text-align:center;padding:26px 10px}.pf-empty i{font-size:44px;color:var(--acc2)}
-#splash{position:fixed;inset:0;z-index:10001;background:#140d09;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.pf{padding-top:8px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.pf-hero{border-radius:28px;padding:24px 20px 20px;color:#fff;background:var(--wine)}
+.pf-top{display:flex;align-items:center;gap:18px}
+.av{--sz:92px;display:inline-block;width:var(--sz);height:var(--sz);flex:none;border-radius:50%;padding:calc(var(--sz)*.075);background:var(--ring);position:relative}
+.av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2e0916;color:#fff;font:500 calc(var(--sz)*.36) var(--serif)}
+.pf-id h1{font-size:clamp(34px,9vw,48px);color:#fff;overflow-wrap:anywhere}
+.pf-per{font:400 17px var(--sans);color:#cfe0e8;margin-bottom:2px}
+.pf-desc{font-size:16px;color:#e6d3db;margin:16px 0 0;max-width:56ch}
+.pf-acc{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:#cfe0e8}
+.pf-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid #ffffff2e;padding-top:14px}
+.pf-stats b{display:block;font:500 clamp(24px,7vw,34px)/1.1 var(--serif)}.pf-stats small{font-size:14px;color:#e6d3db}
+.pf-sec{background:var(--card);border-radius:28px;padding:20px 18px}
+.pf-sec h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:500 26px/1.15 var(--serif)}.pf-sec h3 i{display:none}
+.pf-sec h3.s{font:500 18px var(--sans);margin-top:22px}
+#pf-rec{background:none;padding-inline:0}.pf-sec .card .th{background:var(--tile)}
+#pf-rec.qz-cta{background:var(--soft);padding-inline:18px}
+.pf-sec .seg{background:var(--card2)}#pf-rec .seg{background:var(--card)}
+.dna{display:flex;gap:20px;align-items:center;margin-top:14px}
+.donut{flex:none;width:136px;height:136px;border-radius:50%;display:grid;place-items:center}
+.donut>span{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font:400 14px/1.15 var(--sans);color:var(--mute)}.donut b{display:block;font:500 27px var(--serif);color:var(--ink)}
+.lg2{flex:1;display:grid;gap:7px}.lg2 div{display:grid;grid-template-columns:14px 1fr auto;gap:9px;align-items:center;font-size:16px;line-height:1.2}.lg2 i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px #8883}.lg2 em{font-style:normal;color:var(--mute);font-size:15px}
+.nts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nts span{font-size:15px;padding:6px 13px;border-radius:99px;background:var(--card2)}.nts span b{color:var(--acc2);margin-left:4px;font-weight:500}
+.sea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.sea div{border-radius:16px;padding:12px 2px;text-align:center;background:var(--card2);font-size:14px;color:var(--mute)}.sea div i{display:block;font-size:26px;color:var(--acc2);margin-bottom:4px}.sea div.top{background:var(--acc);color:#fff}.sea div.top i,.sea div.top b{color:#fff}.sea b{display:block;font:500 18px var(--sans);color:var(--ink)}
+.fr{display:flex;align-items:center;gap:12px;padding:12px 0}.fr+.fr{border-top:1px solid var(--line)}.fr .av{--sz:52px}.fr .fn{flex:1}.fr .fn b{display:block;font-weight:500}.fr .fn small{color:var(--mute);font-size:14px}.fr .fp{font:500 26px var(--serif);color:var(--acc2)}
+.sw{display:flex;gap:14px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.sw::-webkit-scrollbar{display:none}
+.sw button{flex:none;display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--ink);font:400 15px var(--sans);cursor:pointer;width:76px;padding:0}.sw button .av{--sz:66px}.sw button>span{display:block}
+.sw button.on{font-weight:500;color:var(--acc2)}.sw button.on .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--acc2)}
+.sw .nw{width:66px;height:66px;border-radius:50%;border:2px dashed var(--mute);display:grid!important;place-items:center;font-size:26px;color:var(--acc2)}
+.sw small{max-width:76px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.sw .lk{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+.pf-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pf-cta .b{flex:1}
+.pf form[hidden]{display:none}.pf-empty{text-align:center;padding:34px 18px}.pf-empty>i{font-size:52px;color:var(--acc2)}
+@media(min-width:900px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.pf-hero,#pf-rec,.pf-empty{grid-column:1/-1}.pf-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:0 40px;padding:36px 40px}.pf-hero .pf-desc{grid-column:1}.pf-stats{grid-column:2;grid-row:1/3;align-self:center;margin:0;border:0;padding:0}.pf-sec{padding:26px}.pf-cta .b{flex:0 1 auto}}
+
+h1,h2,h3,.wz-q,.mark,.dp b,.pair .pp,.pf-stats b,.az button,.hub .a,.donut b,.fr .fp,.av>span{font-variation-settings:'opsz' 18!important}
+
+/* açılış */
+#splash{position:fixed;inset:0;z-index:10001;background:#1f0a15;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 #splash canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #splash.out{opacity:0;transform:scale(1.08);pointer-events:none}
-#splash.nogl::after{content:"Parfüm rehberi";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 40px/1.05 'Source Serif 4',Georgia,serif;color:#f6e7cf}
+#splash.nogl::after{content:"Parfüm rehberi";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:500 44px/1.05 var(--serif);color:#dfe9ee}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body data-tab="you">
 <div id="splash" aria-hidden="true"><canvas></canvas></div>
 <script>
-/* Açılış ekranı "Koku dumanı": altın duman parçacıkları toplanıp isim yazısını oluşturur.
+/* Açılış ekranı "Koku dumanı": duman parçacıkları toplanıp isim yazısını oluşturur.
    Kütüphanesiz WebGL; oturum başına bir kez, dokununca geçilir. */
 (function(){
   const sp=document.getElementById('splash');
@@ -312,7 +350,7 @@ main{overflow-x:clip}
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   function build(){
     const fs=Math.min(64,w*.165),tw=Math.round(w),th=Math.round(fs*2.6),tc=document.createElement('canvas');tc.width=tw;tc.height=th;
-    const x=tc.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='600 '+fs+'px "Source Serif 4", Georgia, serif';
+    const x=tc.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='500 '+fs+'px "Bodoni Moda", Didot, Georgia, serif';
     x.fillText('Parfüm',tw/2,th*.28);x.fillText('rehberi',tw/2,th*.74);
     const d=x.getImageData(0,0,tw,th).data,st=w>360?2:1.6,P=[];
     for(let yy=0;yy<th;yy+=st)for(let xx=0;xx<tw;xx+=st)if(d[((yy|0)*tw+(xx|0))*4+3]>128){
@@ -322,7 +360,7 @@ main{overflow-x:clip}
       void main(){float rise=uT*uH*.22*(.5+a);vec2 sm=vec2(b.x+sin(uT*1.3+b.z+b.y*.02)*uH*.05*(1.+uT*.4),b.y+rise);sm.x+=sin(sm.y*.012+uT*.8)*uH*.06;
         float k=smoothstep(0.,1.,clamp((uP-a*.35)/.65,0.,1.));vec2 q=mix(sm,p,k)+vec2(sin(uT*2.+a*40.),cos(uT*1.7+a*30.))*(1.-k)*6.;
         gl_Position=vec4(q/(uR*.5),0.,1.);gl_PointSize=mix(5.,2.1,k)*uPx;vA=mix(.22,.95,k)*smoothstep(0.,.5,uT);
-        vC=mix(vec3(.85,.5,.25),vec3(1.,.86,.6),k*(.6+.4*a));}`));
+        vC=mix(vec3(.62,.28,.45),vec3(.87,.93,.96),k*(.6+.4*a));}`));
     gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying float vA;varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vC*smoothstep(.5,.1,d)*vA,1.);}`));
     gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){fail();return}
     gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(P),gl.STATIC_DRAW);
@@ -330,28 +368,29 @@ main{overflow-x:clip}
     at('p',2,0);at('b',3,8);at('a',1,20);
     const U=n=>gl.getUniformLocation(pr,n),uT=U('uT'),uP=U('uP');
     gl.uniform1f(U('uH'),h);gl.uniform1f(U('uPx'),dpr);gl.uniform2f(U('uR'),w,h);
-    gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.078,.051,.035,1);
+    gl.viewport(0,0,cv.width,cv.height);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.clearColor(.122,.039,.082,1);
     const n=P.length/6,t0=performance.now(),ease=v=>v<=0?0:v>=1?1:1-(1-v)**3;
     (function f(){const t=(performance.now()-t0)/1000;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(uT,t);gl.uniform1f(uP,ease((t-.7)/2.2));gl.drawArrays(gl.POINTS,0,n);
       if(t>4.1)end();if(!done||t<5)raf=requestAnimationFrame(f)})();
   }
-  const fl=document.fonts&&document.fonts.load?Promise.race([document.fonts.load('600 60px "Source Serif 4"'),new Promise(r=>setTimeout(r,700))]):Promise.resolve();
+  const fl=document.fonts&&document.fonts.load?Promise.race([document.fonts.load('500 60px "Bodoni Moda"'),new Promise(r=>setTimeout(r,700))]):Promise.resolve();
   fl.catch(()=>{}).then(build);
 })();
 </script>
-<header class="hd"><div class="wrap">
-  <div class="top"><span class="chip" id="tabname">Keşfet</span><label class="who"><span class="sr" hidden>Profil</span><select id="prof" aria-label="Profil"><option value="">Profil seç…</option></select><i class="ph-fill ph-user-circle" aria-hidden="true"></i></label></div>
-  <label class="srch"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="hq" type="search" placeholder="Parfüm, nota veya marka ara…" aria-label="Ara" autocomplete="off"></label>
-</div></header>
-<div class="navw"><nav class="tabs" role="tablist">
+<header class="hd"><div class="wrap top">
+  <button class="mark" data-go="you">Parfüm rehberi</button>
+  <nav class="tabs" aria-label="Sekmeler">
     <button data-t="you" aria-selected="true"><i class="ph ph-compass" aria-hidden="true"></i><span>Keşfet</span></button>
     <button data-t="wiz" aria-selected="false"><i class="ph ph-magic-wand" aria-hidden="true"></i><span>Sihirbaz</span></button>
     <button data-t="cat" aria-selected="false"><i class="ph ph-books" aria-hidden="true"></i><span>Katalog</span></button>
     <button data-t="me" aria-selected="false"><i class="ph ph-heart" aria-hidden="true"></i><span>Alanım</span></button>
     <button data-t="people" aria-selected="false"><i class="ph ph-user-circle" aria-hidden="true"></i><span>Profil</span></button>
-    <button data-t="dupe" aria-selected="false" class="sec"><i class="ph ph-arrows-left-right" aria-hidden="true"></i><span>Muadil ekle</span></button>
-    <button data-t="add" aria-selected="false" class="sec"><i class="ph ph-plus-circle" aria-hidden="true"></i><span>Parfüm ekle</span></button>
-</nav></div>
+    <button data-t="dupe" aria-selected="false" class="sec">Muadil ekle</button>
+    <button data-t="add" aria-selected="false" class="sec">Parfüm ekle</button>
+  </nav>
+  <label class="who"><i class="ph ph-user-circle" aria-hidden="true"></i><select id="prof" aria-label="Profil"><option value="">Profil seç…</option></select></label>
+</div></header>
+<div class="find"><div class="wrap"><label class="srch"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="hq" type="search" placeholder="Parfüm, marka veya nota ara" aria-label="Parfüm, marka veya nota ara" autocomplete="off"></label></div></div>
 <main class="wrap">
   <div id="status">Veriler yükleniyor…</div>
 
@@ -362,12 +401,13 @@ main{overflow-x:clip}
   <section id="t-wiz" hidden></section>
 
   <section id="t-cat" hidden>
-    <h2>Katalog</h2>
+    <h2 id="cath">Katalog</h2>
     <input id="q" type="hidden">
     <div class="seg" id="kindseg" role="group" aria-label="Tür"><button data-kind="" class="on">Hepsi</button><button data-kind="orijinal">Orijinaller</button><button data-kind="muadil">Muadiller</button></div><input id="kind" type="hidden" value="">
-    <div class="row catx" style="margin-top:10px"><button class="b" data-go="add"><i class="ph ph-plus-circle" aria-hidden="true"></i>Parfüm ekle</button><button class="b" data-go="dupe"><i class="ph ph-arrows-left-right" aria-hidden="true"></i>Muadil eşleştir</button></div>
+    <div class="row" style="margin-top:12px"><button class="b" data-go="add"><i class="ph ph-plus-circle" aria-hidden="true"></i>Parfüm ekle</button><button class="b" data-go="dupe"><i class="ph ph-arrows-left-right" aria-hidden="true"></i>Muadil eşleştir</button></div>
     <p class="muted" id="cnt"></p>
-    <div class="grid" id="list"></div>
+    <button class="b" id="cback" data-brand="" hidden><i class="ph ph-arrow-left" aria-hidden="true"></i>Tüm markalar</button>
+    <div id="list"></div>
   </section>
 
   <section id="t-dupe" hidden>
@@ -407,11 +447,9 @@ main{overflow-x:clip}
 
   <section id="t-people" hidden></section>
 </main>
-<div id="lgbar"></div>
 <datalist id="dl-all"></datalist>
-<div id="ov"><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dbrand"><div class="sbar"><button class="ib" id="x" aria-label="Geri"><i class="ph ph-caret-left" aria-hidden="true"></i></button><span id="dbrand"></span><span></span></div><div id="dc"></div></div></div>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dbrand"><div class="sbar"><button class="ib" id="x" aria-label="Geri"><i class="ph ph-caret-left" aria-hidden="true"></i></button><span id="dbrand"></span><span></span></div><div id="dc"></div></div></div>
 
-<script src="img/thumbs.js"></script>
 <script>window.PHOTOS=["tf-black-orchid","xj-erba-gold","afnan-9pm","afnan-9pm-elixir","afnan-9pm-night-out","afnan-9pm-rebel","afnan-mystique-bouquet","afnan-rare-carbon","afnan-rare-reef","afnan-supremacy-collector-s-edition","afnan-supremacy-in-oud","afnan-supremacy-not-only-intense","afnan-turathi-blue","afnan-turathi-brown","afnan-turathi-electric","al-ezz-oud-hersh-2","al-ezz-oud-hersh-lahab","al-haramain-amber-oud-aqua-dubai","al-haramain-amber-oud-carbon-edition","al-haramain-amber-oud-dubai-night","al-haramain-amber-oud-gold-edition","al-haramain-amber-oud-rouge","al-haramain-amber-oud-ruby-edition","al-haramain-amber-oud-tobacco-edition","al-haramain-detour-noir","al-haramain-l-aventure","arabiyat-prestige-mahd-al-dhahab","arabiyat-prestige-marwa","arabiyat-prestige-marwa-extrait","arabiyat-prestige-nayel-queen","arabiyat-prestige-ramad","arabiyat-prestige-ramad-louban","arabiyat-prestige-ramad-myrrh","arabiyat-prestige-ramad-oriental","armaf-club-de-nuit-blue-iconic","armaf-club-de-nuit-elite","armaf-club-de-nuit-intense-man","armaf-club-de-nuit-intense-man-pure-parfum","armaf-club-de-nuit-intenso-fuego","armaf-club-de-nuit-milestone","armaf-club-de-nuit-precieux-i","armaf-club-de-nuit-sillage","armaf-club-de-nuit-untold","armaf-club-de-nuit-white-imperiale","armaf-craze","armaf-dubai-nights-midnight","armaf-monarque","armaf-odyssey-homme","armaf-odyssey-mandarin-sky","armaf-odyssey-soda-pop","armaf-tres-nuit","assaf-attacks","bdk-gris-charnel","bujairami-hectic","burberry-goddess","burberry-her-edp-intense","burberry-her-edt","burberry-hero-edp","burberry-hero-edp-intense","burberry-hero-edt","burberry-hero-parfum","bvlgari-tygar","cacharel-amor-amor","cacharel-eden-femme","chanel-bdc","chloe-edp-intense","creed-absolu-aventus","creed-aventus","creed-git","creed-millesime-imperial","creed-smw","crivelli-oud-maracuja","dior-miss-dior-blooming-bouquet","dior-sauvage-elixir","dolce-gabbana-devotion-edp-intense","dolce-gabbana-devotion-pour-homme-parfum","fragrance-world-hartnell","french-avenue-aether","french-avenue-after-effect","french-avenue-amber-d-or","french-avenue-amber-empire","french-avenue-aromatix-magnetiq","french-avenue-arsh","french-avenue-atlantis-extrait","french-avenue-azzure-oud","french-avenue-cocoa-marado","french-avenue-cosmic-tonka","french-avenue-eau-de-brun","french-avenue-fierte","french-avenue-fierte-luna","french-avenue-grow","french-avenue-irida","french-avenue-jasmere","french-avenue-liquid-brun","french-avenue-liquid-brun-limited-edition","french-avenue-marmara","french-avenue-miraj-absolu","french-avenue-obsidian-extrait","french-avenue-platine-blanc","french-avenue-ravine-ginger","french-avenue-ravine-ice","french-avenue-royal-blend","french-avenue-royal-blend-sequoia","french-avenue-spectre-ghost","french-avenue-spectre-wraith","french-avenue-thunder","french-avenue-vulcan-black-friday-limited-edition","french-avenue-vulcan-feu","french-avenue-vulcan-sable","giorgio-armani-stronger-with-you-amber","giorgio-armani-stronger-with-you-intensely","givenchy-irresistible-nude-velvet","givenchy-l-interdit-edp","givenchy-l-interdit-parfum","gucci-guilty-elixir-pour-homme","gucci-guilty-intense","guerlain-cuir-intense","guerlain-mon-guerlain","guerlain-oud-essentiel","hermes-barenia","hermes-elixir-des-merveilles","hermes-tdh","hugo-boss-the-scent-magnetic","initio-ofg","initio-paragon","initio-side-effect","jean-paul-gaultier-le-beau-paradise-garden","jpg-le-male-elixir","jpg-ultra-male","khadlaj-island","khadlaj-island-dreams","khadlaj-island-sun","khadlaj-karus-gold-absolu","khadlaj-karus-secret-musk","khadlaj-shiyaaka-sky","khadlaj-shiyaaka-snow","kilian-angels-share","kilian-black-phantom","lacoste-original-edp","lancome-idole","lattafa-ana-abiyedh","lattafa-ana-abiyedh-rouge","lattafa-art-of-nature-ii","lattafa-asad","lattafa-asad-bourbon","lattafa-asad-elixir","lattafa-atlas","lattafa-atlas-canyon","lattafa-atlas-glacial-valley","lattafa-bade-e-al-oud-oud-for-glory","lattafa-confidential-private-gold","lattafa-dynasty","lattafa-eternal-oud","lattafa-fakhar-black","lattafa-habik-for-women","lattafa-her-confession","lattafa-khamrah","lattafa-khamrah-dukhan","lattafa-khamrah-waha","lattafa-maahir-legacy","lattafa-musamam-black-intense","lattafa-qaed-al-fursan","lattafa-sherif-men-s-edp","lattafa-the-kingdom","lattafa-vintage-radio","lattafa-wajood","lattafa-yara","luxury-perfumes-the-imperial","lv-imagination","lv-limmensite","maison-alhambra-baroque-rouge-540","maison-alhambra-dark-aoud","maison-asrar-dxb","maison-asrar-iii-thriller","maison-asrar-imperial-royal-collection","maison-asrar-legacy-royal-collection","maison-asrar-monarch","maison-asrar-vanguard","maison-crivelli-hibiscus-mahajad","memo-paris-marfa","mergen-mergen-extrait","mfk-br540-edp","mfk-br540-extrait","mfk-gentle-fluidity-gold","mfk-grand-soir","mfk-oud-satin-mood","michael-kors-absolu","michael-kors-pour-homme-edp","montale-arabians-tonka","montblanc-legend","mugler-alien-edp-intense","mugler-hypersense","nishane-ani","nocturno-elixir-for-him","paco-rabanne-olympea-blossom","paco-rabanne-olympea-solar-intense","pdm-althair","pdm-delina","pdm-delina-exclusif","pdm-greenley","pdm-haltane","pdm-herod","pdm-layton","pdm-layton-exclusif","pdm-pegasus","pdm-sedley","prada-luna-rossa-ocean-le-parfum","prada-paradigme","prada-paradoxe-intense","rasasi-egra","rasasi-fattan","rasasi-hawas-black","rasasi-hawas-boa","rasasi-hawas-chrome","rasasi-hawas-dive","rasasi-hawas-elixir","rasasi-hawas-fire","rasasi-hawas-for-him","rasasi-hawas-gold-digger","rasasi-hawas-ice","rasasi-hawas-kobra","rasasi-hawas-lava-gold","rasasi-hawas-london","rasasi-hawas-majestic","rasasi-hawas-malibu","rasasi-hawas-rouge","rasasi-hawas-sapphire","rasasi-hawas-tropical","rasasi-hawas-venom","rasasi-hawas-verde","rasasi-hawas-viper","rasasi-la-yuqawam-pour-homme","rayhaan-aloha","rayhaan-amazonica","rayhaan-aquatica","rayhaan-azul","rayhaan-crimson","rayhaan-elixir","rayhaan-equinox","rayhaan-granada","rayhaan-jungle-vibe","rayhaan-kiss","rayhaan-lion","rayhaan-obsidian","rayhaan-pacific-aura","rayhaan-palawan","rayhaan-pharaoh","rayhaan-terra","rayhaan-tiger","rayhaan-tropical-vibe","rayhaan-vanilla-vibe","rayhaan-vantage","rayhaan-wolf","shl-god-of-fire","sueno-amber","sueno-azur","sueno-brillo-rojo","sueno-cereza","sueno-enigma","sueno-haren","sueno-inventia","sueno-luz","sueno-mandor","sueno-nautico","sueno-parlemento","sueno-presentar","sueno-ramo-de-flores","sueno-tia","sueno-valiente","tf-bitter-peach","tf-lost-cherry","tf-neroli-portofino","tf-ombre-leather","tf-oud-wood","tf-tobacco-vanille","tf-tuscan-leather","versace-eros-edt","xj-erba-pura","xj-naxos","xj-torino21","ysl-babycat","ysl-tuxedo","amouage-jubilation-xxv","amouage-reflection-man","ariana-cloud","armani-acqua-di-gio","armani-adg-profumo","armani-si","azzaro-chrome","azzaro-most-wanted","bvlgari-man-in-black","byredo-gypsy-water","byredo-mojave-ghost","ch-bad-boy","ch-good-girl","chanel-allure-homme-sport","chanel-chance-eau-tendre","chanel-coco-mademoiselle","ck-one","creed-viking","davidoff-cool-water","dg-light-blue","dg-the-one-men","dior-fahrenheit","dior-homme-intense","dior-hypnotic-poison","dior-jadore","dior-sauvage-edp","dior-sauvage-edt","givenchy-gentleman-reserve-privee","gucci-bloom","gucci-flora-gorgeous-gardenia","guerlain-habit-rouge","guerlain-lhomme-ideal-edp","hugo-boss-bottled","jm-wood-sage-sea-salt","jpg-le-beau-le-parfum","jpg-le-male-le-parfum","jpg-le-male","jpg-scandal-pour-homme","kayali-vanilla-28","lancome-la-vie-est-belle","lelabo-another-13","lelabo-santal-33","lv-afternoon-swim","lv-ombre-nomade","mab-ganymede","mancera-instant-crush","mancera-red-tobacco","mm-by-the-fireplace","mm-jazz-club","montale-intense-cafe","montblanc-explorer","mugler-angel","nr-for-her-edp","op-megamare","paco-1-million","paco-invictus","pdm-percival","pdm-valaya","prada-luna-rossa-carbon","tf-noir-extreme","tf-soleil-blanc","valentino-bir-intense","valentino-donna-bir","versace-bright-crystal","versace-eros-flame","vr-flowerbomb","vr-spicebomb-extreme","xj-accento","xj-alexandria-ii","ysl-black-opium","ysl-kouros","ysl-la-nuit-de-lhomme","ysl-libre","ysl-myslf","ysl-y-edp","tf-beau-de-jour","tf-black-orchid-parfum","tf-cafe-rose","tf-cherry-smoke","tf-ebene-fume","tf-electric-cherry","tf-fucking-fabulous","tf-jasmin-rouge","tf-noir-de-noir","tf-noir-edp","tf-noir-pour-femme","tf-ombre-leather-parfum","tf-oud-minerale","tf-rose-prick","tf-santal-blush","tf-soleil-brulant","tf-soleil-neige","tf-tobacco-oud-intense","tf-tobacco-oud","tf-vanilla-sex","tf-white-suede","french-avenue-al-qamar-nuit","french-avenue-al-qamar","french-avenue-aromatix-x-xandal","french-avenue-axis","french-avenue-chaos","french-avenue-chocola-addict","french-avenue-cocolatte-lassi","french-avenue-coconut-leche","french-avenue-divin-aoud","french-avenue-diwani-beirut","french-avenue-diwani-cairo","french-avenue-diwani-rabat","french-avenue-eclair-affaire","french-avenue-el-dorado","french-avenue-elinor-green","french-avenue-elysian","french-avenue-enigma-deux","french-avenue-enigma-trois","french-avenue-enigma-une","french-avenue-essence-de-blanc","french-avenue-essence-de-noir","french-avenue-exotic-rose","french-avenue-francique-18-02","french-avenue-francique-63-55","french-avenue-grecia-rosa","french-avenue-grecia","french-avenue-happiness-oud","french-avenue-haydan","french-avenue-ighwa-by-night","french-avenue-ighwa","french-avenue-imperial-ocean","french-avenue-inej","french-avenue-jade-giallo","french-avenue-lazurde-rouge-extrait","french-avenue-lumiere-elle","french-avenue-lumiere-garcon","french-avenue-luscious","french-avenue-meringue","french-avenue-miraj-exclusif","french-avenue-monarch-queen","french-avenue-musc-d-prive","french-avenue-muse","french-avenue-mystic-leather","french-avenue-nabatieh","french-avenue-nectare-extradose","french-avenue-noble-cedar","french-avenue-olena","french-avenue-paradigm","french-avenue-paradox-azuree","french-avenue-paradox-orient","french-avenue-paradox-rossa","french-avenue-pierce","french-avenue-pinnace-noir","french-avenue-pinnace-oryn","french-avenue-rose-d-prive","french-avenue-roses-d-emotion","french-avenue-royal-blend-bourbon","french-avenue-royal-blend-nero","french-avenue-royal-blend-vintage","french-avenue-safari-breeze","french-avenue-soleil-rose","french-avenue-solitaire","french-avenue-spectre","french-avenue-sultan-the-conqueror","french-avenue-sultan-the-founder","french-avenue-sultana-the-joyful","french-avenue-sultry-woods","french-avenue-sweet-paradise","french-avenue-tobacco-d-feu","french-avenue-tropical-kiss","french-avenue-zenith-noire","french-avenue-zenith-santal","french-avenue-zenith-tobacco","french-avenue-zenith-vanilla","mab-tilia","montblanc-black-meisterstuck","mp-radical-rose","nishane-shem","pdm-oriana","pdm-perseus","penhaligons-sartorial","shl-venom-incarnat","adp-colonia-intensa-oud-concentree","afnan-supremacy-incense","al-haramain-amber-musk","alexandria-fragrances-arabian-hustler","alexandria-fragrances-aromatic-conflict","alexandria-fragrances-citrus-splash","alexandria-fragrances-ebony-flame","alexandria-fragrances-kiss-don-t-be-shy","alexandria-fragrances-monaliza","alexandria-fragrances-other-13","alexandria-fragrances-prickly-rose","alexandria-fragrances-shock-cherry","alexandria-fragrances-stanley-beach","alexandria-fragrances-the-extreme","alt-fragrances-amore-a-roma","alt-fragrances-bella-vita","alt-fragrances-bohemian-water","alt-fragrances-cherry-fire","alt-fragrances-cherry-lightning","alt-fragrances-floret","alt-fragrances-girl-gone-wild","alt-fragrances-halo-heat","alt-fragrances-liberty","alt-fragrances-petal-explosion","alt-fragrances-saxophone","alt-fragrances-simply-santal","alt-fragrances-splash","alt-fragrances-terrestrial","alt-fragrances-the-gentleman","amouage-interlude-man","amouage-opus-xiv-royal-tobacco","ard-al-zaafaran-bint-hooran","armaf-club-de-nuit-intense-woman","armaf-club-de-nuit-woman","armaf-odyssey-homme-white-edition","armaf-odyssey-nexus","armaf-signature-night","armaf-the-pride-of-armaf","armani-code","armani-prive-rose-d-arabie","armani-stronger-with-you","bdk-creme-de-cuir","bdk-rouge-smoking","bond9-greenwich-village","bujairami-blackjack","bujairami-madness","bujairami-vanilla-dream","bvlgari-aqva","byredo-tobacco-mandarin","cc-blonde-amber","chanel-no5","chopard-black-incense-malaki","creed-centaurus","dior-tobacolor","dior-vanilla-diorama","dossier-ambery-cedarwood","dossier-ambery-jasmine","dossier-ambery-lavender","dossier-floral-grapefruit","dossier-floral-honeysuckle","dossier-floral-jasmine","dossier-fougere-lavender","dossier-fruity-gardenia","dossier-fruity-jasmine","dossier-fruity-magnolia","dossier-gourmand-orange-blossom","dossier-gourmand-patchouli","dossier-gourmand-vanilla","dossier-powdery-coconut","dossier-woody-chestnut","dossier-woody-freesia","dossier-woody-ginger","dossier-woody-green-apple","dossier-woody-oakmoss","dossier-woody-sandalwood","dossier-woody-tobacco","em-molecule-01","fm-portrait-of-a-lady","fragrance-world-alpha","fragrance-world-proud-of-you","french-avenue-8th-wonder","french-avenue-amber-saffron","french-avenue-aquarius","french-avenue-aries","french-avenue-aromatix-carnal-desire","french-avenue-cancer","french-avenue-capricorn","french-avenue-della","french-avenue-forbidden-fruit","french-avenue-frostbite","french-avenue-gemini","french-avenue-glorious-oud-royal-blanc","french-avenue-haute-peche","french-avenue-hypnotic-gold","french-avenue-iris-patchouli","french-avenue-jade","french-avenue-le-falcon","french-avenue-le-falcon-dubai","french-avenue-leo","french-avenue-libra","french-avenue-moonstone-bleu","french-avenue-naughty-dates","french-avenue-opus-grande","french-avenue-opus-magnum","french-avenue-papa-yeah-extradose","french-avenue-pinnace","french-avenue-pisces","french-avenue-prune-hypnos-extradose","french-avenue-ripple","french-avenue-royal-taboo","french-avenue-sagittarius","french-avenue-scorpio","french-avenue-sh-mallow-fluff","french-avenue-shadow","french-avenue-spirito-ignite","french-avenue-spirito-mystic","french-avenue-sun-kissed","french-avenue-taurus","french-avenue-teas-me","french-avenue-unknown","french-avenue-veneno","french-avenue-veneno-bianco","french-avenue-veneno-scarlet","french-avenue-venus-de-milo","french-avenue-vie-brise","french-avenue-vie-sol","french-avenue-virgo","french-avenue-vulcan-baie","french-avenue-western-shisha","french-avenue-zenith-blue","french-avenue-zenith-deep","gdt-bianco-latte","gissah-imperial-valley","guerlain-shalimar","hermes-terre-d-hermes-eau-intense-vetiver","hugo-boss-boss-bottled-intense","initio-musk-therapy","initio-oud-for-happiness","initio-rehab","kilian-good-girl-gone-bad","kilian-love-dont-be-shy","kilian-smoking-hot","kilian-sunkissed-goddess","lattafa-ameer-al-oudh-intense-oud","lattafa-ansaam-silver","lattafa-eclaire","lattafa-hayaati","lattafa-liam-grey","lattafa-masa","lattafa-qimmah","lattafa-sehr","lv-pacific-chill","maison-alhambra-aquilo-pour-homme","maison-alhambra-coral-blush","maison-alhambra-delilah","maison-alhambra-glacier-pour-homme","maison-alhambra-hercules","maison-alhambra-jean-lowe-azure","maison-alhambra-jean-lowe-vibe","maison-alhambra-jorge-di-profumo","maison-alhambra-opera-noir","mancera-cedrat-boise","mfk-aqua-universalis","mugler-a-men","mugler-alien","nishane-hacivat","oakcha-beach-wave","oakcha-desert-glass","oakcha-parallel","oakcha-reborn-lust","oakcha-snowy-sun","paris-corner-a-chaos-in-the-ocean","paris-corner-emir-celestial","paris-corner-eshal-vanilla","paris-corner-prodigy","paris-corner-wild-and-tobacco","pazzaglia-van-py-rhum","prada-lhomme","rasasi-al-wisam-day","rasasi-hawas-pink","roja-amber-aoud","room1015-wavechild","tf-costa-azzurra","tf-for-men","tf-fougere-dargent","tf-grey-vetiver","tf-lavender-extreme","tf-mandarino-di-amalfi","tf-velvet-orchid","the-dua-brand-action-nova","the-dua-brand-aoud-minerals","the-dua-brand-blazing-sun","the-dua-brand-blossom-of-vetiver","the-dua-brand-citron-wood","the-dua-brand-desert-reflection","the-dua-brand-electrocuted-cherry","the-dua-brand-his-dua-water","the-dua-brand-hypnotizing-venom","the-dua-brand-magic-of-vanilla","the-dua-brand-mojave-sand","the-dua-brand-night-rosa","the-dua-brand-oolong-tea","the-dua-brand-ottoman-breeze","the-dua-brand-regal-jasmine","the-dua-brand-rosas-thorn","the-dua-brand-scarlet-warrior","the-dua-brand-smoked-cherry","the-dua-brand-supple-suede","the-dua-brand-the-conqueror","the-dua-brand-tobac-aoud","the-dua-brand-tobac-aoud-attar","the-dua-brand-x-treme-lavanda","tt-kirke","tt-tuttle","versace-dylan-blue","xj-symphonium","zara-applejuice","zara-gardenia","zara-red-vanilla","zara-wo-01-somewoody","zimaya-awatif-pour-homme","zimaya-reverie-aqua","ahmed-al-maghribi-aqua-oud","ahmed-al-maghribi-kaaf","ajmal-evoke-gold-for-him","al-haramain-mystique-homme","al-haramain-portfolio-floral-sculpture","alexandria-fragrances-50-shades-of-gray","arabiyat-prestige-ishatar-citrus-oud","ard-al-zaafaran-marina","armaf-club-de-nuit-man","armaf-club-de-nuit-urban-man","armaf-modest-pour-homme-une","armaf-odyssey-limoni-fresh","armaf-odyssey-mega-man","be-layered-love-potion","bujairami-drip","ch-iris-empire","crivelli-cuir-infrarouge","crivelli-oud-cadenza","dg-the-one-luminous-night","divain-023","divain-245","dossier-spicy-vanilla","fragrance-world-barakkat-ambre-eve","fragrance-world-barakkat-gentle-gold","fragrance-world-barakkat-rouge-540-extrait","fragrance-world-barakkat-satin-oud","fragrance-world-bavaria-man-intense","fragrance-world-eau-de-spice-extreme","fragrance-world-ebony-fume","fragrance-world-john-gustav-homme-le-parfum","fragrance-world-mocha-wood","fragrance-world-nuke-2-0","french-avenue-alexander-iii","french-avenue-alexander-iv","french-avenue-atom-grey","french-avenue-black-kabul-new-edition","french-avenue-brackish","french-avenue-chronicles","french-avenue-cuir-noir","french-avenue-elysian-onyx","french-avenue-enclosure","french-avenue-enigma-quatre","french-avenue-essence-de-matcha","french-avenue-essence-de-rouge","french-avenue-firestorm","french-avenue-francique-107-9","french-avenue-glorious-oud","french-avenue-harmony-code-absolute","french-avenue-intense-addiction","french-avenue-melodia","french-avenue-moonstone-noire","french-avenue-mythical-gryphon","french-avenue-night-club-irish-green","french-avenue-nomad","french-avenue-paradox-tribute","french-avenue-paradox-vetivier","french-avenue-pinnace-white","french-avenue-revere","french-avenue-rose-explosion","french-avenue-saffron-elixir","french-avenue-spicy-amber","french-avenue-the-fire","french-avenue-the-night","french-avenue-the-shadow","french-avenue-vie-ciel","french-avenue-vie-eau","french-avenue-vie-feu","french-avenue-viking","gb-ingenious-ginger","gb-pacific-rock-moss","gissah-one-only","gissah-sava","guerlain-l-homme-ideal-platine-prive","hamidi-the-lost-paradise-sublime-cherry","hermes-twilly","kajal-kajal-iv","khadlaj-shiyaaka-red","kilian-angels-share-paradis","la-ree-fragrances-oud-cigar","lattafa-la-collection-dantiquites-1505","lattafa-najdia","lattafa-opulent-musk","lattafa-winners-trophy-silver","lli-dom-rosa","maison-alhambra-alpine-homme-sport","maison-alhambra-como-moiselle","maison-alhambra-delilah-blanc","maison-alhambra-eternal-touch","maison-alhambra-forbidden-love","maison-alhambra-incense-ebony","maison-alhambra-jean-lowe-immortal","maison-alhambra-jorge-di-profumo-aqua","maison-alhambra-le-noir","maison-alhambra-leonie","maison-alhambra-love-spark","maison-alhambra-minerale-gold","maison-alhambra-opulence-leather","maison-alhambra-pacific-blue","maison-alhambra-perseus","maison-alhambra-philos-centro","maison-alhambra-pink-velvet","maison-alhambra-rose-origami","maison-alhambra-salvo-intense","maison-alhambra-sensual-vanilla","maison-alhambra-smoky-touch","maison-alhambra-victorioso","maison-alhambra-yeah-parfum","maison-asrar-1963","maison-asrar-fakhama","montagne-parfums-ombre-noir","montagne-parfums-perceval","montagne-parfums-smoked-ebony","mykonos-inception","nishane-wulong-cha","paris-corner-bachelor-homme-sport","paris-corner-cedrat-essence","paris-corner-charuto-mysterious-tobacco","paris-corner-emir-super-crush","paris-corner-opulentia-flame-emir","paris-corner-pendora-black-optra","paris-corner-rich-santal","pendora-scents-rose-addict","penhaligons-the-bewitching-yasmine","rasasi-attar-al-mohabba-pour-homme","riiffs-avant-garde","roja-elysium","shl-pink-boa","shl-sand-dance","shl-soleil-de-jeddah-mango-kiss","swiss-arabian-kenzy","swiss-arabian-nawaf","swiss-arabian-shaghaf-oud-abyad","tf-oud-fleur","thameen-bravi","xj-deified-tony-iommi","ysl-pour-homme","zimaya-inekas-luna","zimaya-itqan-noir","zimaya-rabab-gems"]</script>
 <script>
 {
@@ -460,23 +498,31 @@ const origOf=id=>[...D.values()].filter(d=>d.clone===id);
 const label=p=>p?`${p.name} — ${p.brand}`:'?';
 const byLabel=s=>{const n=norm(s);for(const [id,p] of P)if(norm(label(p))===n||norm(p.name)===n||(p.aliases||[]).some(a=>norm(a)===n))return id;return null};
 const links=p=>{const q=encodeURIComponent(p.brand+' '+p.name);return `<a href="https://www.akakce.com/arama/?q=${q}" target="_blank" rel="noopener">Akakçe</a> · <a href="https://www.cimri.com/arama?q=${q}" target="_blank" rel="noopener">Cimri</a> · <a href="${p.fragrantica&&/^https:\/\//.test(p.fragrantica)?esc(p.fragrantica):'https://www.fragrantica.com/search/?query='+q}" target="_blank" rel="noopener">Fragrantica</a>`};
-const dots=l=>{l=Math.max(0,Math.min(5,Math.round(+l)||0));return '●'.repeat(l)+'○'.repeat(5-l)};
+const dots=l=>{l=Math.max(0,Math.min(5,Math.round(+l)||0));return `<span class="lvd" role="img" aria-label="5 üzerinden ${l}">${Array.from({length:5},(_,i)=>`<u${i<l?' class="f"':''}></u>`).join('')}</span>`};
 const tl=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:0})+' ₺';
 const ak=p=>p?.prices?.trusted?.tl?p.prices.trusted:p?.prices?.akakce?.tl?p.prices.akakce:null;
 const mini=v=>{const m=/(\d+(?:[.,]\d+)?)\s*ml/i.exec(v?.title||'');return m&&parseFloat(m[1].replace(',','.'))<30?` · ${m[1]} ml mini`:''};
 const badge=v=>v&&v.verified?`<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>Onaylı satıcı</span>`:'';
 const price=p=>{const r=p.prices||{},o=Object.entries(r).filter(([,v])=>v&&v.tl).sort((a,b)=>(b[0]==='trusted')-(a[0]==='trusted'));if(!o.length)return'<p class="muted">Henüz fiyat yok.</p>';
   return o.map(([k,v])=>`<div class="dupe"><b>${tl(v.tl)}</b> <span class="muted">· ${k==='akakce'?'Akakçe en ucuz':k==='trusted'?badge(v):esc(k)}${v.auto?' (otomatik)':''} · ${esc(v.date||'')}${v.sellers?' · '+esc(v.sellers)+' satıcı arasında':''}</span>${v.site?`<div>Nerede: <b>${esc(v.site)}</b>${v.seller?` · satıcı: <b>${esc(v.seller)}</b>`:''}${v.freeShipping?' · <span class="muted">ücretsiz kargo</span>':''}</div>`:''}${v.title?`<div class="muted">${v.url&&/^https:\/\/www\.(akakce|shopier)\.com\//.test(v.url)?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>`:esc(v.title)}</div>`:''}</div>`).join('')};
-const AC={'vanilya':'#e0b26c','tatlı':'#d79766','amber':'#c27b2c','odunsu':'#8a5a35','ud':'#5a3522','deri':'#6b4329','tütün':'#7d5530','içkili':'#9b4a2a','sıcak baharatlı':'#b0582c','taze baharatlı':'#b98a4a','baharatlı':'#b0582c','taze':'#a7b585','narenciye':'#ddb24a','deniz':'#7e9fa3','aromatik':'#8a9a6a','çiçeksi':'#c98a86','gül':'#b8676f','beyaz çiçekli':'#e2cfb3','miskli':'#cbbca9','pudramsı':'#d4bfb2','meyvemsi':'#c76a4a','yeşil':'#8d9b62','balsamik':'#9a6a3a','dumanlı':'#6e5a4c','kakao':'#6b3f26','tropik':'#d99a3a','lavanta':'#9c8bb0'};
+/* koku skalası: açık ton hafif koku, koyu ton ağır koku. Çark, kart şeritleri, akorlar ve profil aynı skaladan boyanır. */
+const RAMP=['#d5e6ea','#b9d3dc','#9dbdcb','#8ca5bd','#8789ae','#7d6594','#865484','#853f6c','#782a50','#661b38','#4c1126','#2e0916'];
+document.documentElement.style.setProperty('--ramp',RAMP.join(','));
+const TONE={};[[0,'deniz tuzlu mineral ozonik'],[1,'narenciye'],[2,'taze yeşil nane çay'],[2.6,'aromatik lavanta fujer|taze baharatlı'],[3,'miskli misk'],[3.5,'pudramsı iris|beyaz çiçekli'],[4,'çiçeksi'],[4.6,'gül metalik'],[5,'meyvemsi tropik kiraz vişne|hindistan cevizi'],[5.6,'tatlı bal ballı karamel kremsi'],[6,'vanilya badem tonka|acı badem'],[7,'baharatlı tarçın'],[7.4,'sıcak baharatlı'],[8,'amber'],[8.4,'balsamik içkili rom viski'],[8.7,'kahve kakao çikolata'],[9,'odunsu sandal'],[9.4,'paçuli topraksı toprak trüf'],[10,'deri süet'],[10.3,'tütün hayvansı'],[10.7,'dumanlı tütsü'],[11,'ud']]
+  .forEach(([t,s])=>s.split('|').forEach((g,i)=>(i||g==='x'?[g]:g.split(' ')).forEach(k=>TONE[norm(k)]=t)));
+const toneOf=k=>TONE[norm(k)]??5;
+const colOf=k=>{const t=toneOf(k),i=Math.floor(t),f=t-i;if(!f)return RAMP[i];const h=(c,n)=>parseInt(c.slice(1+n*2,3+n*2),16);return'#'+[0,1,2].map(n=>Math.round(h(RAMP[i],n)*(1-f)+h(RAMP[i+1],n)*f).toString(16).padStart(2,'0')).join('')};
+const inkOf=t=>t<4.3?'#1f0a15':'#fff';
 const PH=new Set(window.PHOTOS||[]);
-const TH=window.THUMBS||{};
-const pic=(id,p,big)=>PH.has(id)?`<img src="${!big&&TH[id]?TH[id]:'img/'+encodeURIComponent(id)+'.webp'}" alt="${esc((p.brand||'')+' '+(p.name||''))}" loading="${big?'eager':'lazy'}" decoding="async">`:bottle(tint(p));
-const tint=p=>{const a=Object.entries(prof(p).accords||{}).sort((x,y)=>y[1]-x[1])[0];return a&&AC[norm(a[0])]||AC[a?.[0]]||'#b98a5e'};
-const bottle=c=>`<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="22" y="2" width="16" height="13" rx="2" fill="#c9a36b"/><rect x="25" y="14" width="10" height="7" fill="#a98450"/><rect x="6" y="21" width="48" height="60" rx="9" fill="#fff" fill-opacity=".55" stroke="#8a6a4a" stroke-opacity=".35"/><rect x="9" y="34" width="42" height="44" rx="7" fill="${c}"/><rect x="12" y="26" width="5" height="48" rx="2.5" fill="#fff" fill-opacity=".45"/><rect x="20" y="46" width="22" height="14" rx="1.5" fill="#fff" fill-opacity=".75"/></svg>`;
+const IMG=window.IMG||((id,big)=>(big?'img/':'img/m/')+encodeURIComponent(id)+'.webp');
+const pic=(id,p,big)=>PH.has(id)?`<img src="${IMG(id,big)}" alt="${esc((p.brand||'')+' '+(p.name||''))}" loading="${big?'eager':'lazy'}" decoding="async">`:bottle(tint(p));
+const tops=p=>Object.entries(prof(p).accords||{}).filter(([,v])=>+v>0).sort((x,y)=>y[1]-x[1]);
+const tint=p=>{const a=tops(p)[0];return a?colOf(a[0]):'#b9d3dc'};
+const strip=(p,n=4)=>{const a=tops(p).slice(0,n);return a.map(([k,v])=>`<i style="flex:${Math.min(100,+v)||1};background:${colOf(k)}"></i>`).join('')};
+const bottle=c=>`<svg viewBox="0 0 60 84" aria-hidden="true"><rect x="21" y="2" width="18" height="14" rx="2" fill="#4c1126"/><rect x="25" y="15" width="10" height="7" fill="#8ca5bd"/><rect x="6" y="21" width="48" height="60" rx="8" fill="#fff" fill-opacity=".7" stroke="#8ca5bd" stroke-opacity=".6"/><rect x="10" y="33" width="40" height="44" rx="5" fill="${c}"/><rect x="13" y="26" width="4" height="48" rx="2" fill="#fff" fill-opacity=".5"/><rect x="20" y="46" width="22" height="16" rx="1" fill="#fff" fill-opacity=".88"/></svg>`;
 const accTxt=p=>Object.entries(prof(p).accords||{}).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k])=>k[0].toLocaleUpperCase('tr')+k.slice(1)).join(' & ');
-function card(id,extra='',noM){const p=P.get(id);if(!p)return'';const u=U.get(me),t=!noM&&taste(u),m=t&&vecs.has(id)?`<span class="match">%${pct(fit(t,vecs.get(id)))} uyum</span>`:'';const v=ak(p),w=u&&(u.want||[]).includes(id);
-  const sub=[p.brand,accTxt(p)].filter(Boolean).map(esc).join(' · ');
-  return `<button class="card" data-open="${esc(id)}"><span class="th${PH.has(id)?' ph':''}">${pic(id,p)}</span><span class="cb"><span class="n">${esc(p.name)}</span><span class="br">${sub}</span><span class="br">${m}${m?' · ':''}${esc(p.kind||'')}${p.year?' · '+esc(p.year):''}</span>${v?`<span class="pr">${tl(v.tl)}${esc(mini(v))} ${v.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':v.site?`<span class="muted">· ${esc(v.site)}</span>`:''}</span>`:''}${extra?`<span class="ex">${extra}</span>`:''}</span><i class="${w?'ph-fill':'ph'} ph-bookmark-simple bm ${w?'on':''}" aria-hidden="true"></i></button>`}
+function card(id,extra='',noM){const p=P.get(id);if(!p)return'';const u=U.get(me),t=!noM&&!extra&&taste(u),m=t&&vecs.has(id)?`<span class="mt">%${pct(fit(t,vecs.get(id)))} uyum</span>`:'';const v=ak(p),w=u&&(u.want||[]).includes(id),st=strip(p);
+  return `<button class="card" data-open="${esc(id)}"><span class="th">${pic(id,p)}${m}${w?'<i class="ph-fill ph-bookmark-simple bm" role="img" aria-label="İstek listende"></i>':''}</span>${st?`<span class="st">${st}</span>`:''}<span class="cb"${st?' style="padding-top:2px"':''}><span class="n">${esc(p.name)}</span><span class="br">${esc(p.brand||'')}</span>${st?`<span class="br">${esc(accTxt(p))}</span>`:''}${v?`<span class="pr">${tl(v.tl)}${esc(mini(v))}${v.verified?' <span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':''}</span>`:''}${extra?`<span class="ex">${extra}</span>`:''}</span></button>`}
 
 /* ---------- görünümler ---------- */
 const hf={q:'',kind:'',cat:'',sort:'az'},HSTEP=40;let hN=HSTEP,hIO=null;
@@ -503,44 +549,76 @@ function renderHomeList(reset){
   $('hcnt').textContent=`${r.length} parfüm · ${(HSORTS.find(x=>x[0]===hf.sort)||HSORTS[0])[1]}`+(hf.cat?` · ${cap(hf.cat)}`:'')+(hf.q?` · “${hf.q}”`:'');
   $('hclear').hidden=!(hf.cat||hf.q||hf.kind);
   document.querySelectorAll('[data-hsort]').forEach(b=>{const on=b.dataset.hsort===hf.sort;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  document.querySelectorAll('#t-you .ccard').forEach(b=>b.classList.toggle('on',b.dataset.cat===hf.cat));
+  wheelSync();
   el.innerHTML=r.length?r.slice(0,hN).map(([i])=>card(i)).join(''):`<div class="note">Bu filtreye uyan parfüm yok.</div>`;
   const more=$('hmore');more.hidden=hN>=r.length;
   if(!hIO&&'IntersectionObserver' in window){hIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&tab==='you'&&!$('hmore').hidden){hN+=HSTEP;renderHomeList()}},{rootMargin:'600px'})}
   if(hIO){hIO.disconnect();if(!more.hidden)hIO.observe(more)}}
+let pairH='',wheelH='';
 function renderYou(){
   const u=U.get(me),el=$('t-you');
-  const hi=u?`Merhaba ${esc(u.name)},<br>senin kokun hangisi?`:'Merhaba,<br>senin kokun hangisi?';
   if(!$('hlist')){
-    el.innerHTML=`<h1 id="hhi"></h1>${cats()}
+    el.innerHTML=`<div class="hero"><div><h1 id="hhi"></h1><p>Çarktan bir koku ailesine dokun, o aileden bütün parfümler gelsin.</p><div class="scale" aria-hidden="true">hafif<i></i>ağır</div><div class="go"><button class="b p" data-go="wiz"><i class="ph ph-magic-wand" aria-hidden="true"></i>Bana parfüm bul</button><button class="b" data-go="cat">Markalara göz at</button></div></div><div id="hwheel"></div></div>
+    <div id="hpairs"></div>
     <h2 id="hall">Tüm parfümler</h2>
     <div class="hfil">
-      <label class="srch hs"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input id="hs" type="search" placeholder="İsim, marka veya nota ara…" aria-label="Parfümlerde ara" autocomplete="off"></label>
       <div class="seg" role="group" aria-label="Tür">${[['','Hepsi'],['orijinal','Orijinaller'],['muadil','Muadiller']].map(([k,l])=>`<button data-hkind="${k}" class="${hf.kind===k?'on':''}">${l}</button>`).join('')}</div>
-      <div class="hsorts" role="group" aria-label="Sırala"><span class="hsl"><i class="ph ph-sort-ascending" aria-hidden="true"></i>Sırala</span>${HSORTS.map(([k,l,ic])=>`<button class="hso${hf.sort===k?' on':''}" data-hsort="${k}" aria-pressed="${hf.sort===k}"><i class="ph ${ic}" aria-hidden="true"></i>${l}</button>`).join('')}</div>
+      <div class="hsorts" role="group" aria-label="Sırala">${HSORTS.map(([k,l,ic])=>`<button class="hso${hf.sort===k?' on':''}" data-hsort="${k}" aria-pressed="${hf.sort===k}"><i class="ph ${ic}" aria-hidden="true"></i>${l}</button>`).join('')}</div>
       <div class="hrow"><button class="b" id="hclear" hidden><i class="ph ph-x" aria-hidden="true"></i>Filtreyi temizle</button></div>
     </div>
     <p class="muted" id="hcnt"></p>
     <div class="grid" id="hlist"></div>
     <div id="hmore" hidden><button class="b" data-hmore>Daha fazla göster</button></div>`;
-    $('hs').value=hf.q;
-    $('hs').oninput=()=>{hf.q=$('hs').value.trim();$('hq').value=$('hs').value;renderHomeList(true)};
-  }else{const c=el.querySelector('.cats');if(c)c.outerHTML=cats().replace(/^<h2>Kategoriler<\/h2>/,'')}
-  $('hhi').innerHTML=hi;
+  }
+  const w=wheel();if(w!==wheelH){const firstData=P.size&&!$('hwheel').dataset.in;$('hwheel').innerHTML=wheelH=w;if(firstData){$('hwheel').dataset.in=1;$('hwheel').firstChild.classList.add('in')}}
+  const ph=pairs();if(ph!==pairH)$('hpairs').innerHTML=pairH=ph;
+  $('hhi').innerHTML=u?`Merhaba ${esc(u.name)}, senin kokun hangisi?`:'Senin kokun hangisi?';
   const so=document.querySelector('[data-hsort="uyum"]');if(so){so.hidden=!taste(u);if(so.hidden&&hf.sort==='uyum')hf.sort='az'}
   renderHomeList();
 }
-const CATS=['odunsu','çiçeksi','amber','vanilya','taze','narenciye','deniz','baharatlı','deri','ud','miskli','meyvemsi'];
-const CATI={"odunsu": "<circle class=\"f\" cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6.5a5.5 5.5 0 1 1-5.2 3.7M12 9.5a2.5 2.5 0 1 1-2.4 1.8\"/><path d=\"M12 3v3.5\"/>", "çiçeksi": "<path class=\"f\" d=\"M12 9.2c-1.6-3.4-.6-6 0-6.2.6.2 1.6 2.8 0 6.2zm2.7 1.9c2.6-2.6 5.4-2.5 5.8-2-.1.6-2.4 2.5-5.8 2zm-1 3.3c3.6.6 4.7 3.2 4.4 3.8-.6.2-3.2-.5-4.4-3.8zm-3.4 0c-1.2 3.3-3.8 4-4.4 3.8-.3-.6.8-3.2 4.4-3.8zm-1-3.3c-3.4.5-5.7-1.4-5.8-2 .4-.5 3.2-.6 5.8 2z\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><circle class=\"d\" cx=\"12\" cy=\"12\" r=\".9\"/>", "amber": "<path class=\"f\" d=\"M8 4h8l4 5-8 11L4 9z\"/><path d=\"M4 9h16M8 4l2 5 2 11 2-11 2-5\"/>", "vanilya": "<path class=\"f\" d=\"M5 20c5-2 10-8 13-15 .6 1.6-.2 5-2.6 8.3C13 16.6 9 19.4 5 20z\"/><path d=\"M5 20c3-3.5 6.5-8 10.6-12.4\"/><path d=\"M7.5 7.2c-.9-1.7.2-3 1.6-2.4.4-1.5 2.3-1.4 2.4.2 1.6.2 1.7 2 .3 2.6.9 1.4-.5 2.6-1.8 1.8-.9 1.3-2.6.6-2.3-.9-1.4-.3-1.3-1.9-.2-2.3z\" stroke-width=\"1.3\"/>", "taze": "<path class=\"f\" d=\"M5 19C4 11 9 5 19 4c.6 9-5 15-14 15z\"/><path d=\"M5 19 15 9M9 15h4M11 13V9\"/>", "narenciye": "<circle class=\"f\" cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"6.3\"/><path d=\"M12 5.7v12.6M5.7 12h12.6M7.5 7.5l9 9M16.5 7.5l-9 9\" stroke-width=\"1.2\"/>", "deniz": "<path class=\"f\" d=\"M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0v6H3z\" stroke=\"none\"/><path d=\"M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0\"/>", "baharatlı": "<path class=\"f\" d=\"M12 2.8 13.4 9l5.1-3.5L15 10.6l6.2 1.4-6.2 1.4 3.5 5.1-5.1-3.5L12 21.2l-1.4-6.2-5.1 3.5 3.5-5.1L2.8 12 9 10.6 5.5 5.5 10.6 9z\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/>", "deri": "<path class=\"f\" d=\"M7 3.5c1.5 1 3.5 1 5 0 1.5 1 3.5 1 5 0 .8 2 2.8 2.6 3 4-1 2.2-1 4.8 0 7-1 2-3 2.5-3.5 5-1.8-.8-3.6-.8-4.5 0-.9-.8-2.7-.8-4.5 0-.5-2.5-2.5-3-3.5-5 1-2.2 1-4.8 0-7 .2-1.4 2.2-2 3-4z\"/><path d=\"M8 7.5c1 .6 2 .9 4 .9s3-.3 4-.9M8.2 16.6c1.3-.5 2.4-.7 3.8-.7s2.5.2 3.8.7\" stroke-dasharray=\"1.4 1.6\" stroke-width=\"1.2\"/>", "ud": "<path class=\"f\" d=\"M6 15h12l-1.5 5h-9z\"/><path d=\"M4.5 15h15M12 15V8.5\"/><path d=\"M12 8.5c-2-1.4-.2-3 0-4.3.4 1.4 2.5 2.6 1 4M9 11c-1.3-1.3.1-2.6-.2-3.6M15 11.2c1.1-1.4-.3-2.4.2-3.5\" stroke-width=\"1.3\"/><circle class=\"d\" cx=\"12\" cy=\"8.5\" r=\"1\"/>", "miskli": "<path class=\"f\" d=\"M7 18.5a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.1 4.5 4.5 0 0 1 .4 9.1z\"/><path d=\"M19.5 3.5v3M18 5h3M4.5 4.5v2M3.5 5.5h2\" stroke-width=\"1.3\"/><circle class=\"d\" cx=\"10\" cy=\"14\" r=\".8\"/><circle class=\"d\" cx=\"13.5\" cy=\"12.5\" r=\".8\"/><circle class=\"d\" cx=\"14\" cy=\"16\" r=\".8\"/>", "meyvemsi": "<circle class=\"f\" cx=\"7.5\" cy=\"16\" r=\"4\"/><circle class=\"f\" cx=\"16.5\" cy=\"17\" r=\"4\"/><path d=\"M7.5 12C9 8 11 5 14 3.5M16.5 13c-1-4-1.6-6.6-2.5-9.5M14 3.5c2 .2 4 1.2 5 3-2.2.6-4 .2-5-3z\"/><path d=\"M6 14.6a1.6 1.6 0 0 1 1.4-.9\" stroke-width=\"1.2\"/>"};const CATS2={"odunsu": "sedir · vetiver", "çiçeksi": "gül · yasemin", "amber": "reçine · sıcak", "vanilya": "tatlı · kremsi", "taze": "yeşil · aromatik", "narenciye": "bergamot · limon", "deniz": "aquatik · tuzlu", "baharatlı": "biber · tarçın", "deri": "süet · dumanlı", "ud": "oud · tütsü", "miskli": "temiz · pudralı", "meyvemsi": "elma · ananas"};
-const catN=c=>{const q=norm(c);let n=0;for(const[,p]of P){const f=prof(p);if(norm([p.name,p.brand,...(p.aliases||[]),...Object.keys(f.accords||{}),...(f.notes?.top||[]),...(f.notes?.mid||[]),...(f.notes?.base||[])].join(' ')).includes(q))n++}return n};
-const cats=()=>`<h2>Kategoriler</h2><div class="cats">${CATS.map(c=>{const n=catN(c);return`<button class="ccard" data-cat="${c}" aria-label="${c} kategorisi, ${n} parfüm"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true">${CATI[c]}</svg></span><b>${c[0].toLocaleUpperCase('tr')+c.slice(1)}</b><small>${n?n+' parfüm':CATS2[c]}</small></button>`}).join('')}</div>`;
+/* aynı kokunun ucuzu: iki fiyatı da bilinen, küçük boy olmayan, benzerliği yüksek eşleşmeler */
+function pairs(){
+  const best=new Map();
+  for(const d of D.values()){const a=P.get(d.original),b=P.get(d.clone);if(!a||!b||+d.level<4||+d.level>5)continue;const va=ak(a),vb=ak(b);
+    if(!va||!vb||mini(va)||mini(vb)||+vb.tl>=+va.tl)continue;const o=best.get(d.original);if(!o||d.level>o.d.level||(d.level===o.d.level&&+vb.tl<o.y))best.set(d.original,{d,a,b,x:+va.tl,y:+vb.tl})}
+  const r=[...best.values()].sort((p,q)=>(PH.has(q.d.original)&&PH.has(q.d.clone))-(PH.has(p.d.original)&&PH.has(p.d.clone))||q.d.level-p.d.level||(q.x-q.y)-(p.x-p.y)).slice(0,14);
+  if(r.length<3)return'';
+  const side=(c,id,p,v)=>`<span class="${c}"><b>${esc(p.name)}</b><small>${esc(p.brand)}</small><span class="pp">${tl(v)}</span></span>`;
+  return`<div class="band"><h2>Aynı hava, daha uygun fiyat</h2><p>Sevilen parfümler ve onlara en çok benzetilen muadilleri.</p><div class="shelf">${r.map(({d,a,b,x,y})=>`<button class="pair" data-open="${esc(d.clone)}" aria-label="${esc(a.name)} yerine ${esc(b.name)}, ${tl(y)}"><span class="pi">${pic(d.original,a)}</span><span class="pi">${pic(d.clone,b)}</span><i class="ph ph-arrow-right ar" aria-hidden="true"></i>${side('hi',d.original,a,x)}${side('lo',d.clone,b,y)}</button>`).join('')}</div></div>`}
+const CATS=['deniz','narenciye','taze','miskli','çiçeksi','meyvemsi','vanilya','baharatlı','amber','odunsu','deri','ud']; // hafiften ağıra, RAMP ile aynı sıra
+const CATI={"odunsu": "<circle class=\"f\" cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6.5a5.5 5.5 0 1 1-5.2 3.7M12 9.5a2.5 2.5 0 1 1-2.4 1.8\"/><path d=\"M12 3v3.5\"/>", "çiçeksi": "<path class=\"f\" d=\"M12 9.2c-1.6-3.4-.6-6 0-6.2.6.2 1.6 2.8 0 6.2zm2.7 1.9c2.6-2.6 5.4-2.5 5.8-2-.1.6-2.4 2.5-5.8 2zm-1 3.3c3.6.6 4.7 3.2 4.4 3.8-.6.2-3.2-.5-4.4-3.8zm-3.4 0c-1.2 3.3-3.8 4-4.4 3.8-.3-.6.8-3.2 4.4-3.8zm-1-3.3c-3.4.5-5.7-1.4-5.8-2 .4-.5 3.2-.6 5.8 2z\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><circle class=\"d\" cx=\"12\" cy=\"12\" r=\".9\"/>", "amber": "<path class=\"f\" d=\"M8 4h8l4 5-8 11L4 9z\"/><path d=\"M4 9h16M8 4l2 5 2 11 2-11 2-5\"/>", "vanilya": "<path class=\"f\" d=\"M5 20c5-2 10-8 13-15 .6 1.6-.2 5-2.6 8.3C13 16.6 9 19.4 5 20z\"/><path d=\"M5 20c3-3.5 6.5-8 10.6-12.4\"/><path d=\"M7.5 7.2c-.9-1.7.2-3 1.6-2.4.4-1.5 2.3-1.4 2.4.2 1.6.2 1.7 2 .3 2.6.9 1.4-.5 2.6-1.8 1.8-.9 1.3-2.6.6-2.3-.9-1.4-.3-1.3-1.9-.2-2.3z\" stroke-width=\"1.3\"/>", "taze": "<path class=\"f\" d=\"M5 19C4 11 9 5 19 4c.6 9-5 15-14 15z\"/><path d=\"M5 19 15 9M9 15h4M11 13V9\"/>", "narenciye": "<circle class=\"f\" cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"6.3\"/><path d=\"M12 5.7v12.6M5.7 12h12.6M7.5 7.5l9 9M16.5 7.5l-9 9\" stroke-width=\"1.2\"/>", "deniz": "<path class=\"f\" d=\"M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0v6H3z\" stroke=\"none\"/><path d=\"M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0\"/>", "baharatlı": "<path class=\"f\" d=\"M12 2.8 13.4 9l5.1-3.5L15 10.6l6.2 1.4-6.2 1.4 3.5 5.1-5.1-3.5L12 21.2l-1.4-6.2-5.1 3.5 3.5-5.1L2.8 12 9 10.6 5.5 5.5 10.6 9z\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/>", "deri": "<path class=\"f\" d=\"M7 3.5c1.5 1 3.5 1 5 0 1.5 1 3.5 1 5 0 .8 2 2.8 2.6 3 4-1 2.2-1 4.8 0 7-1 2-3 2.5-3.5 5-1.8-.8-3.6-.8-4.5 0-.9-.8-2.7-.8-4.5 0-.5-2.5-2.5-3-3.5-5 1-2.2 1-4.8 0-7 .2-1.4 2.2-2 3-4z\"/><path d=\"M8 7.5c1 .6 2 .9 4 .9s3-.3 4-.9M8.2 16.6c1.3-.5 2.4-.7 3.8-.7s2.5.2 3.8.7\" stroke-dasharray=\"1.4 1.6\" stroke-width=\"1.2\"/>", "ud": "<path class=\"f\" d=\"M6 15h12l-1.5 5h-9z\"/><path d=\"M4.5 15h15M12 15V8.5\"/><path d=\"M12 8.5c-2-1.4-.2-3 0-4.3.4 1.4 2.5 2.6 1 4M9 11c-1.3-1.3.1-2.6-.2-3.6M15 11.2c1.1-1.4-.3-2.4.2-3.5\" stroke-width=\"1.3\"/><circle class=\"d\" cx=\"12\" cy=\"8.5\" r=\"1\"/>", "miskli": "<path class=\"f\" d=\"M7 18.5a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6-1.1 4.5 4.5 0 0 1 .4 9.1z\"/><path d=\"M19.5 3.5v3M18 5h3M4.5 4.5v2M3.5 5.5h2\" stroke-width=\"1.3\"/><circle class=\"d\" cx=\"10\" cy=\"14\" r=\".8\"/><circle class=\"d\" cx=\"13.5\" cy=\"12.5\" r=\".8\"/><circle class=\"d\" cx=\"14\" cy=\"16\" r=\".8\"/>", "meyvemsi": "<circle class=\"f\" cx=\"7.5\" cy=\"16\" r=\"4\"/><circle class=\"f\" cx=\"16.5\" cy=\"17\" r=\"4\"/><path d=\"M7.5 12C9 8 11 5 14 3.5M16.5 13c-1-4-1.6-6.6-2.5-9.5M14 3.5c2 .2 4 1.2 5 3-2.2.6-4 .2-5-3z\"/><path d=\"M6 14.6a1.6 1.6 0 0 1 1.4-.9\" stroke-width=\"1.2\"/>"};const catN=c=>{const q=norm(c);let n=0;for(const[,p]of P)if(ptxt(p).includes(q))n++;return n};
+function wheel(){
+  const R=(r,a)=>[(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)].join(' '),st=Math.PI/6;
+  return`<svg class="wheel" viewBox="-206 -206 412 412" role="group" aria-label="Koku çarkı">${CATS.map((c,i)=>{const a=i*st,n=catN(c),x=Math.sin(a),y=-Math.cos(a);
+    return`<g class="wd" data-cat="${c}" role="button" tabindex="0" aria-label="${c} kategorisi, ${n} parfüm" style="--x:${x.toFixed(3)};--y:${y.toFixed(3)};--d:${i*45}ms;color:${inkOf(i)}"><g><path class="s" fill="${RAMP[i]}" d="M${R(70,a-st/2)}L${R(178,a-st/2)}A58 58 0 0 1 ${R(178,a+st/2)}L${R(70,a+st/2)}A70 70 0 0 0 ${R(70,a-st/2)}Z"/><svg x="${(x*112-13).toFixed(1)}" y="${(y*112-13).toFixed(1)}" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">${CATI[c]}</svg><text x="${(x*154).toFixed(1)}" y="${(y*154+4.5).toFixed(1)}" fill="${inkOf(i)}">${cap(c)}</text></g></g>`}).join('')}
+    <g class="hub" data-cat="" role="button" tabindex="0" aria-label="Tüm parfümler"><circle r="64"/><text class="a" y="6"></text><text class="c" y="28"></text></g></svg>`}
+function wheelSync(){const w=document.querySelector('.wheel');if(!w)return;w.classList.toggle('sel',!!hf.cat);
+  w.querySelectorAll('.wd').forEach(b=>{const on=b.dataset.cat===hf.cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const a=w.querySelector('.hub .a'),c=w.querySelector('.hub .c');a.classList.toggle('w',!!hf.cat);
+  if(hf.cat){a.textContent=cap(hf.cat);c.textContent=catN(hf.cat)+' parfüm'}else{a.textContent=P.size||'…';c.textContent='parfüm'}}
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.wheel [data-cat]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+/* katalog: her marka bir raf; raflar ekrana yaklaşınca dolar */
+let cBrand='',cN=60,cIO=null;const cPos={},cSeen=new Set(),RAF_N=14;
+const bid=b=>'b-'+slug(b);
+function catRows(){const q=norm($('q').value),k=$('kind').value;
+  return[...P].filter(([,p])=>(!k||p.kind===k)&&(!cBrand||p.brand===cBrand)&&(!q||ptxt(p).includes(q))).sort((a,b)=>a[1].name.localeCompare(b[1].name,'tr'))}
 function renderCat(){
-  const q=norm($('q').value),k=$('kind').value;
-  const r=[...P].filter(([,p])=>(!k||p.kind===k)&&(!q||norm([p.name,p.brand,...(p.aliases||[]),...Object.keys(prof(p).accords||{}),...(prof(p).notes?.top||[]),...(prof(p).notes?.mid||[]),...(prof(p).notes?.base||[])].join(' ')).includes(q)));
-  r.sort((a,b)=>a[1].name.localeCompare(b[1].name,'tr'));
-  $('cnt').textContent=`${r.length} parfüm`;
-  $('list').innerHTML=r.slice(0,600).map(([i])=>card(i)).join('');
+  const r=catRows(),q=$('q').value.trim(),el=$('list'),flat=!!(q||cBrand);
+  $('cath').textContent=cBrand||'Katalog';$('cback').hidden=!cBrand;cIO?.disconnect();
+  if(flat){$('cnt').textContent=`${r.length} parfüm`+(q?` · “${q}”`:'');
+    el.innerHTML=r.length?`<div class="grid">${r.slice(0,cN).map(([i])=>card(i)).join('')}</div>${r.length>cN?'<div style="text-align:center;margin:22px 0"><button class="b" data-cmore>Daha fazla göster</button></div>':''}`:'<div class="note">Bu aramaya uyan parfüm yok.</div>';return}
+  const g=new Map();r.forEach(([i,p])=>{const b=p.brand||'Diğer';g.has(b)?g.get(b).push(i):g.set(b,[i])});
+  const bs=[...g.keys()].sort((a,b)=>a.localeCompare(b,'tr')),L=new Map();bs.forEach(b=>{const c=b[0].toLocaleUpperCase('tr');if(!L.has(c))L.set(c,b)});
+  $('cnt').textContent=`${bs.length} marka · ${r.length} parfüm`;
+  el.innerHTML=`<div class="az" role="navigation" aria-label="Harfe git">${[...L].map(([c,b])=>`<button data-jump="${esc(bid(b))}">${esc(c)}</button>`).join('')}</div>`+bs.map(b=>{const n=g.get(b).length;return`<section class="bsec" id="${esc(bid(b))}"><h3>${esc(b)} <small>${n}</small>${n>2?`<button data-brand="${esc(b)}">Tümünü gör</button>`:''}</h3><div class="shelf" data-b="${esc(b)}"></div></section>`}).join('');
+  const fill=x=>{const b=x.dataset.b;if(x.firstChild)return;cSeen.add(b);x.innerHTML=g.get(b).slice(0,RAF_N).map(i=>card(i)).join('');if(cPos[b])x.scrollLeft=cPos[b];x.onscroll=()=>cPos[b]=x.scrollLeft};
+  const sh=[...el.querySelectorAll('.shelf')];
+  if('IntersectionObserver' in window){cIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fill(e.target.lastElementChild);cIO.unobserve(e.target)}}),{rootMargin:'700px 0px'});sh.forEach(x=>cSeen.has(x.dataset.b)?fill(x):cIO.observe(x.parentNode))}else sh.forEach(fill);
 }
+document.addEventListener('click',e=>{let x;
+  if(x=e.target.closest('[data-jump]')){$(x.dataset.jump)?.scrollIntoView({block:'start'})}
+  else if(x=e.target.closest('[data-brand]')){cBrand=x.dataset.brand;cN=60;renderCat();toTop()}
+  else if(e.target.closest('[data-cmore]')){cN+=60;renderCat()}});
 const PERS=[[['vanilya','tatlı','amber','balsamik','kakao'],'Kehribar Ruhu','Sıcak, tatlı ve sarmalayıcı kokular senin dilin. Kalabalıkta iz bırakan, sonbahar akşamı gibi bir imza.'],
  [['odunsu','ud','deri','tütün','dumanlı','içkili'],'Gece Ustası','Koyu, odunsu, karakterli kokular. Ağır ama zarif; içeri girdiğinde fark edilen tip.'],
  [['taze','narenciye','deniz','aromatik','yeşil','lavanta','taze baharatlı'],'Sabah Esintisi','Taze, temiz ve enerjik kokulara yöneliyorsun. Duştan yeni çıkmış gibi, her yere uyan bir tarz.'],
@@ -551,14 +629,13 @@ const cap=s=>s?s[0].toLocaleUpperCase('tr')+s.slice(1):'';
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]?.toLocaleUpperCase('tr')||'').join('')||'?';
 function dnaOf(u){
   const ids=[...new Set([...(u?.likes||[]),...(u?.have||[])])].filter(i=>P.has(i)),acc={},nt={},sea={};let n=0;
-  ids.forEach(i=>{const q=prof(P.get(i));if(!hasProfile(q))return;n++;let s=0;for(const k in q.accords)s+=q.accords[k];for(const k in q.accords){const kk=norm(k);acc[kk]=(acc[kk]||0)+q.accords[k]/(s||1)}
+  ids.forEach(i=>{const q=prof(P.get(i));if(!hasProfile(q))return;n++;let s=0;for(const k in q.accords)s+=q.accords[k];for(const k in q.accords){const kk=k;acc[kk]=(acc[kk]||0)+q.accords[k]/(s||1)}
     [...(q.notes?.top||[]),...(q.notes?.mid||[]),...(q.notes?.base||[])].forEach(x=>{const k=cap(String(x).trim());if(k)nt[k]=(nt[k]||0)+1});
     (q.seasons||[]).forEach(x=>{const k=norm(x);sea[k]=(sea[k]||0)+1})});
   const tot=Object.values(acc).reduce((a,b)=>a+b,0)||1;
   const top=Object.entries(acc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v/tot]);
   return {n,top,notes:Object.entries(nt).sort((a,b)=>b[1]-a[1]).slice(0,10),sea}}
-const colOf=k=>AC[k]||'#b98a5e';
-function ringOf(u){const t=dnaOf(u).top.slice(0,4);if(!t.length)return'conic-gradient(#c98b4e,#7d5530,#e0b26c,#c98b4e)';
+function ringOf(u){const t=dnaOf(u).top.slice(0,4);if(!t.length)return'conic-gradient(#d5e6ea,#8789ae,#853f6c,#d5e6ea)';
   const cs=t.map(([k])=>colOf(k));return`conic-gradient(${[...cs,cs[0]].join(',')})`}
 const avatar=(u,cls='')=>`<span class="av ${cls}" style="--ring:${ringOf(u)}"><span>${esc(ini(u?.name))}</span></span>`;
 function persona(top){if(!top.length)return null;const sc=PERS.map(([ks])=>top.reduce((a,[k,v])=>a+(ks.includes(k)?v:0),0));const i=sc.indexOf(Math.max(...sc));return PERS[i]}
@@ -582,17 +659,16 @@ function renderPeople(){
   if(!u){h+=`<div class="pf-sec pf-empty"><i class="ph-duotone ph-user-circle-plus ph" aria-hidden="true"></i><h2 style="margin:8px 0 4px">Kokunu tanıyalım</h2><p class="muted">Aşağıdan profilini seç ya da yenisini oluştur. Beğendiklerin ve koleksiyonun koku imzanı çıkarır.</p></div><div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Profiller</h3>${sw}${newForm}</div>${acctSec(null,lid)}</div>`;keep(el,()=>el.innerHTML=h);return}
   const d=dnaOf(u),pe=persona(d.top),have=(u.have||[]).filter(i=>P.has(i)),want=(u.want||[]).filter(i=>P.has(i)),likes=(u.likes||[]).filter(i=>P.has(i));
   const val=have.reduce((a,i)=>a+(priceOf(i)||0),0);
-  const c2=colOf(d.top[0]?.[0]),c3=colOf(d.top[1]?.[0]);
   const mine=ACCT&&u.owner===ACCT.id;
-  h+=`<div class="pf-hero" style="--h2:${d.top.length?c2+'aa':'#c98b4e88'};--h3:${d.top.length?c3+'99':'#7d553099'}"><div class="pf-top">${avatar(u)}<div class="pf-id"><div class="pf-per">${pe?esc(pe[1]):'Koku imzası bekleniyor'}</div><h1>${esc(u.name)}</h1>${mine?`<span class="pf-acc"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Bu cihaza bağlı</span>`:u.owner?`<span class="pf-acc"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i>Başka cihaza bağlı</span>`:''}</div></div>
+  h+=`<div class="pf-hero"><div class="pf-top">${avatar(u)}<div class="pf-id"><div class="pf-per">${pe?esc(pe[1]):'Koku imzası bekleniyor'}</div><h1>${esc(u.name)}</h1>${mine?`<span class="pf-acc"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Bu cihaza bağlı</span>`:u.owner?`<span class="pf-acc"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i>Başka cihaza bağlı</span>`:''}</div></div>
   <p class="pf-desc">${pe?esc(pe[2]):'Birkaç parfümü beğen ya da koleksiyonuna ekle; koku imzan burada belirecek.'}</p>
   <div class="pf-stats"><div><b>${have.length}</b><small>Koleksiyon</small></div><div><b>${want.length}</b><small>İstek</small></div><div><b>${likes.length}</b><small>Beğeni</small></div><div><b>${val?(val>=1000?(Math.round(val/100)/10).toLocaleString('tr-TR')+'b':val):'–'}</b><small>Değer ₺</small></div></div></div>`;
   h+=qzSection(u);
   if(d.top.length){const t5=d.top.slice(0,5),rest=d.top.slice(5).reduce((a,[,v])=>a+v,0);let acc=0;
-    const segs=[...t5,...(rest>.001?[['diğer',rest]]:[])].map(([k,v])=>{const a=acc;acc+=v;return`${k==='diğer'?'var(--line)':colOf(k)} ${(a*100).toFixed(1)}% ${(acc*100).toFixed(1)}%`});
+    const segs=[...t5,...(rest>.001?[['diğer',rest]]:[])].map(([k,v])=>{const a=acc;acc+=v;return`${k==='diğer'?'var(--line)':colOf(k)} ${(a*100).toFixed(1)}% ${(acc*100-.8).toFixed(1)}%,var(--card) ${(acc*100-.8).toFixed(1)}% ${(acc*100).toFixed(1)}%`});
     h+=`<div class="pf-sec"><h3><i class="ph ph-dna" aria-hidden="true"></i>Koku DNA'n</h3><p class="muted" style="margin:0">${d.n} parfümünden çıkarıldı</p><div class="dna"><div class="donut" style="background:conic-gradient(${segs.join(',')})"><span><span><b>%${Math.round(t5[0][1]*100)}</b>${esc(cap(t5[0][0]))}</span></span></div><div class="lg2">${t5.map(([k,v])=>`<div><i style="background:${colOf(k)}"></i><span>${esc(cap(k))}</span><em>%${Math.round(v*100)}</em></div>`).join('')}</div></div>
-    ${d.notes.length?`<h3 style="font-size:16px;margin-top:16px"><i class="ph ph-drop" aria-hidden="true"></i>En sevdiğin notalar</h3><div class="nts">${d.notes.map(([k,c])=>`<span>${esc(k)}${c>1?`<b>×${c}</b>`:''}</span>`).join('')}</div>`:''}
-    ${Object.keys(d.sea).length?(()=>{const mx=Math.max(...SEAS.map(([k])=>d.sea[k]||0));return`<h3 style="font-size:16px;margin-top:16px"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Mevsimin</h3><div class="sea">${SEAS.map(([k,ic,l])=>`<div class="${(d.sea[k]||0)===mx&&mx?'top':''}"><i class="ph ph-${ic}" aria-hidden="true"></i><b>${d.sea[k]||0}</b>${l}</div>`).join('')}</div>`})():''}</div>`}
+    ${d.notes.length?`<h3 class="s"><i class="ph ph-drop" aria-hidden="true"></i>En sevdiğin notalar</h3><div class="nts">${d.notes.map(([k,c])=>`<span>${esc(k)}${c>1?`<b>×${c}</b>`:''}</span>`).join('')}</div>`:''}
+    ${Object.keys(d.sea).length?(()=>{const mx=Math.max(...SEAS.map(([k])=>d.sea[k]||0));return`<h3 class="s"><i class="ph ph-calendar-blank" aria-hidden="true"></i>Mevsimin</h3><div class="sea">${SEAS.map(([k,ic,l])=>`<div class="${(d.sea[k]||0)===mx&&mx?'top':''}"><i class="ph ph-${ic}" aria-hidden="true"></i><b>${d.sea[k]||0}</b>${l}</div>`).join('')}</div>`})():''}</div>`}
   const t=taste(u),fr=[...U].filter(([i])=>i!==me).map(([i,x])=>{const o=taste(x);return[i,x,t&&o?cos(t,o):null]}).sort((a,b)=>(b[2]??-1)-(a[2]??-1));
   if(fr.length)h+=`<div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Arkadaş uyumu</h3><p class="muted" style="margin:0">Koku zevkiniz ne kadar benziyor?</p>${fr.map(([i,x,c])=>{const sh=(u.have||[]).filter(y=>(x.have||[]).includes(y)||(x.likes||[]).includes(y)).length;return`<div class="fr">${avatar(x)}<div class="fn"><b>${esc(x.name)}</b><small>${c==null?'Testi henüz çözmedi':c>=.8?'Neredeyse ikiz zevk':c>=.6?'Çok benzer zevkler':c>=.4?'Ortak noktalarınız var':'Bambaşka zevkler'}${sh?` · ${sh} ortak parfüm`:''}</small></div><span class="fp">${c==null?'–':'%'+pct(c)}</span></div>`}).join('')}</div>`;
   const B=u.budget||'ikisi';
@@ -622,26 +698,28 @@ function renderOpen(){
   const has=k=>u&&(u[k]||[]).includes(open);
   const acc=Object.entries(q.accords||{}).sort((a,b)=>b[1]-a[1]),v=ak(p);
   $('dbrand').textContent=p.brand||'';
-  let h=`<div class="dh${PH.has(open)?' ph':''}">${pic(open,p,1)}</div><div class="dt"><div><h2>${esc(p.name)}</h2><p class="muted" style="margin:4px 0 0">${esc(p.kind||'')}${p.gender?' · '+esc(p.gender):''}${p.year?' · '+esc(p.year):''}${(p.aliases||[]).length?' · diğer adı: '+p.aliases.map(esc).join(', '):''}</p></div>${v?`<span class="pr">${tl(v.tl)}</span>`:''}</div>`;
+  let h=`<div class="dl"><div class="dh">${pic(open,p,1)}</div></div><div class="db"><div class="bd">${esc(p.brand||'')}</div><h2>${esc(p.name)}</h2><p class="muted" style="margin:0">${esc(p.kind||'')}${p.gender?' · '+esc(p.gender):''}${p.year?' · '+esc(p.year):''}${(p.aliases||[]).length?' · diğer adı: '+p.aliases.map(esc).join(', '):''}</p>${v?`<div class="dp"><b>${tl(v.tl)}</b><span class="muted">${v.verified?badge(v):esc(v.site||'')}${esc(mini(v))}</span></div>`:''}`;
   if(t&&vecs.has(open))h+=`<p style="margin:8px 0 0"><span class="match" style="font-size:17px">%${pct(fit(t,vecs.get(open)))} uyum</span> <span class="muted">test cevaplarına göre tahmin</span></p>`;
   h+=u?`<div class="marks">${[['likes','Beğendim','heart'],['dislikes','Beğenmedim','thumbs-down'],['want','İstiyorum','bookmark-simple'],['have','Bende var','check-circle']].map(([k,l,ic])=>`<button class="${has(k)?'on':''}" data-mark="${k}" aria-pressed="${has(k)}"><i class="${has(k)?'ph-fill':'ph'} ph-${ic}" aria-hidden="true"></i>${l}</button>`).join('')}</div>`:'<p class="note">İşaretlemek için profil seç.</p>';
   if(!hasProfile(q))h+=`<div class="note">Bu parfümün koku profili (akor/nota) henüz yok, o yüzden uyum ve benzerlik hesaplanamıyor. <button class="b" data-fill="${esc(open)}"><i class="ph ph-plus-circle" aria-hidden="true"></i>Koku profilini ekle</button></div>`;
   if(p.profileFrom)h+=`<p class="note">Koku profili orijinali <b>${esc(P.get(p.profileFrom)?.name)}</b> üzerinden hesaplanıyor.</p>`;
-  if(q.notes&&((q.notes.top||[]).length||(q.notes.mid||[]).length||(q.notes.base||[]).length))h+=`<h3>Koku notaları</h3><table class="nt"><tr><th>Üst notalar</th><td>${(q.notes.top||[]).map(esc).join(', ')||'-'}</td></tr><tr><th>Kalp notalar</th><td>${(q.notes.mid||[]).map(esc).join(', ')||'-'}</td></tr><tr><th>Dip notalar</th><td>${(q.notes.base||[]).map(esc).join(', ')||'-'}</td></tr></table>`;
-  if(acc.length)h+=`<h3>Ana akorlar</h3>${acc.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span><i style="width:${Math.max(0,Math.min(100,+v||0))}%"></i></span><span class="muted">${esc(v)}</span></div>`).join('')}`;
+  if(q.notes&&((q.notes.top||[]).length||(q.notes.mid||[]).length||(q.notes.base||[]).length))h+=`<h3>Koku piramidi</h3><div class="pyr">${[['top','Üst notalar',1],['mid','Kalp notalar',6],['base','Dip notalar',9]].map(([k,l,t])=>`<i style="background:${RAMP[t]}" aria-hidden="true"></i><div><small>${l}</small>${(q.notes[k]||[]).map(esc).join(', ')||'-'}</div>`).join('')}</div>`;
+  if(acc.length)h+=`<h3>Ana akorlar</h3><div class="bars">${acc.map(([k,v])=>`<div style="width:${Math.max(0,Math.min(100,+v||0))}%;background:${colOf(k)};color:${inkOf(toneOf(k))}"><span>${esc(k)}</span><em>${esc(v)}</em></div>`).join('')}</div>`;
   if(q.seasons)h+=`<p class="muted">Mevsim: ${q.seasons.map(esc).join(', ')}${q.times?' · '+q.times.map(esc).join(', '):''}</p>`;
   const ds=dupesOf(open);
-  if(ds.length)h+=`<h3>Muadil önerisi</h3>${ds.map(d=>{const c=P.get(d.clone),cv=ak(c);return `<div class="sug"><div class="hd2"><b>${esc(c?.name)}</b><span class="tagc">${dots(d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(c?.brand||'')}${d.note?' · '+esc(d.note):''}${d.addedBy&&d.addedBy!=='başlangıç'?' · ekleyen: '+esc(d.addedBy):''}</div><div class="ft"><span>${cv?`<b>${tl(cv.tl)}</b> ${cv.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':cv.site?`<span class="muted">${esc(cv.site)}</span>`:''}${v&&+v.tl>+cv.tl?` <span class="muted">· ${tl(v.tl-cv.tl)} daha ucuz</span>`:''}`:'<span class="muted">fiyat yok</span>'}</span><button data-open="${esc(d.clone)}">İncele</button></div></div>`}).join('')}`;
+  const alt=(id,d,save)=>{const c=P.get(id);if(!c)return'';const cv=ak(c);return`<button class="sug" data-open="${esc(id)}"><span class="st2">${pic(id,c)}</span><span class="sx"><b class="t">${esc(c.name)}</b><span class="muted">${esc(c.brand||'')}</span><span class="lvb">${dots(d.level)}${esc(d.levelText||'')}</span>${d.note||(d.addedBy&&d.addedBy!=='başlangıç')?`<span class="muted">${esc(d.note||'')}${d.addedBy&&d.addedBy!=='başlangıç'?(d.note?' · ':'')+'ekleyen: '+esc(d.addedBy):''}</span>`:''}<span>${cv?`<b style="font-weight:500">${tl(cv.tl)}</b>${esc(mini(cv))} ${cv.verified?'<span class="ok"><i class="ph-fill ph-seal-check" aria-hidden="true"></i>onaylı</span>':cv.site?`<span class="muted">${esc(cv.site)}</span>`:''}${save&&v&&!mini(v)&&!mini(cv)&&+v.tl>+cv.tl?` <span class="muted">· ${tl(v.tl-cv.tl)} daha ucuz</span>`:''}`:'<span class="muted">fiyat yok</span>'}</span></span></button>`};
+  if(ds.length)h+=`<h3>Muadilleri</h3>${ds.map(d=>alt(d.clone,d,1)).join('')}`;
   const os=origOf(open);
-  if(os.length)h+=`<h3>Şunun muadili</h3>${os.map(d=>`<div class="sug"><div class="hd2"><b>${esc(P.get(d.original)?.name)}</b><span class="tagc">${dots(d.level)} ${esc(d.levelText||'')}</span></div><div class="muted">${esc(P.get(d.original)?.brand||'')}${d.note?' · '+esc(d.note):''}</div><div class="ft"><span>${ak(P.get(d.original))?`<b>${tl(ak(P.get(d.original)).tl)}</b>`:''}</span><button data-open="${esc(d.original)}">İncele</button></div></div>`).join('')}`;
+  if(os.length)h+=`<h3>Şunun muadili</h3>${os.map(d=>alt(d.original,d)).join('')}`;
   const sm=similar(open);
-  if(sm.length)h+=`<h3>Benzer kokular</h3><div class="chips">${sm.map(([i,s])=>`<button class="pill" data-open="${esc(i)}">${esc(P.get(i).name)} · %${pct(s)}</button>`).join('')}</div>`;
+  if(sm.length)h+=`<h3>Benzer kokular</h3><div class="shelf">${sm.map(([i,s])=>card(i,`%${pct(s)} benzer`,1)).join('')}</div>`;
   h+=`<h3>Fiyat</h3><p>${links(p)}</p><div>${price(p)}</div>
   <p class="muted">Akakçe fiyatı her gün otomatik güncellenir (bulunabilen parfümler için). Cimri otomatik okunamıyor, linkten bakıp elle kaydedebilirsin.</p><form id="fpr" class="row" style="display:flex"><select id="pr-s" style="width:auto"><option>cimri</option><option>akakce</option><option>diğer</option></select><input id="pr-v" inputmode="decimal" placeholder="Gördüğün fiyat (₺)" style="flex:1 1 160px"><button class="b" type="submit"><i class="ph ph-tag" aria-hidden="true"></i>Kaydet</button></form>
   <p class="muted" style="margin-top:14px">${esc(p.source||'')}</p>`;
-  if(u)h+=`<div class="cta"><button class="b p" data-mark="want">${has('want')?'<i class="ph-fill ph-bookmark-simple" aria-hidden="true"></i>İstek listende':'<i class="ph ph-bookmark-simple" aria-hidden="true"></i>İstek listeme ekle'}${v?' · '+tl(v.tl):''}</button></div>`;
+  if(u)h+=`<div class="cta"><button class="b p" data-mark="want">${has('want')?'<i class="ph-fill ph-bookmark-simple" aria-hidden="true"></i>İstek listende':'<i class="ph ph-bookmark-simple" aria-hidden="true"></i>İstek listeme ekle'}</button></div>`;
+  h+='</div>';
   const wasOpen=$('ov').classList.contains('open'),same=$('dc').dataset.id===open;
-  $('dc').innerHTML=h;$('dc').dataset.id=open;$('ov').classList.add('open');document.body.style.overflow='hidden';if(!wasOpen||!same)$('ov').scrollTop=0;
+  const shx=same&&$('dc').querySelector('.shelf')?.scrollLeft;$('dc').innerHTML=h;if(shx)$('dc').querySelector('.shelf').scrollLeft=shx;$('dc').dataset.id=open;$('ov').classList.add('open');document.body.style.overflow='hidden';if(!wasOpen||!same)$('ov').scrollTop=0;
 }
 
 /* ---------- sihirbaz ---------- */
@@ -971,7 +1049,7 @@ document.addEventListener('click',e=>{const pk=e.target.closest('[data-acpick]')
 function renderAll(){renderPeople();renderDl();if(tab==='you')renderYou();if(tab==='cat')renderCat();if(tab==='wiz')renderWiz();if(tab==='me')renderMe();renderOpen()}
 
 /* ---------- olaylar ---------- */
-const TN={you:'Keşfet',wiz:'Sihirbaz',cat:'Katalog',me:'Alanım',people:'Profil',dupe:'Muadil ekle',add:'Parfüm ekle'};
+const tabUI=()=>{document.body.dataset.tab=tab;const n=document.querySelector('nav.tabs'),i=TORD.indexOf(tab);n.dataset.i=i;n.style.setProperty('--i',Math.max(0,i));$('hq').value=tab==='cat'?$('q').value:hf.q};
 function toTop(){const f=()=>{scrollTo(0,0);const r=document.scrollingElement||document.documentElement;r.scrollTop=0;document.body.scrollTop=0};const a=document.activeElement;if(a&&a!==document.body&&!a.matches('input,textarea,select'))a.blur?.();f();requestAnimationFrame(()=>{f();requestAnimationFrame(f)});setTimeout(f,80);setTimeout(f,260)}
 const TORD=['you','wiz','cat','me','people'];
 const RMO=matchMedia('(prefers-reduced-motion: reduce)'),TEASE='cubic-bezier(.32,.72,0,1)';let tGhost=null;
@@ -982,13 +1060,13 @@ function tabAnim(from,to,gh){const el=$('t-'+to);if(!el||from===to||RMO.matches|
   if(gh){const g=gh.g;g.hidden=false;const mt=el.parentNode.getBoundingClientRect().top;g.style.clipPath=`inset(${Math.max(0,mt-gh.top)}px 0 0 0)`;
     g.animate([{transform:'none',opacity:1},{transform:D?`translateX(${-D*32}%)`:'scale(.96)',opacity:0}],{duration:340,easing:TEASE,fill:'forwards'});setTimeout(()=>{g.remove();if(tGhost===g)tGhost=null},380)}
   el.animate([{transform:D?`translateX(${D*55}%)`:'translateY(18px) scale(.97)',opacity:0},{transform:'none',opacity:1}],{duration:460,easing:TEASE})}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const prev=tab;const gh=prev!==b.dataset.t?tabGhost(prev):null;tab=b.dataset.t;$('tabname').textContent=TN[tab]||'';toTop();dispatchEvent(new CustomEvent('parfum-tab',{detail:tab}));document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);renderAll();tabAnim(prev,tab,gh)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{const prev=tab;const gh=prev!==b.dataset.t?tabGhost(prev):null;tab=b.dataset.t;tabUI();toTop();document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='t-'+tab);renderAll();tabAnim(prev,tab,gh)});
 const goCat=()=>{if(tab!=='cat')document.querySelector('nav button[data-t="cat"]').click();else renderCat()};
-$('hq').oninput=()=>{if(tab==='you'){hf.q=$('hq').value.trim();if($('hs'))$('hs').value=$('hq').value;renderHomeList(true);return}$('q').value=$('hq').value;goCat()};
+$('hq').oninput=()=>{if(tab==='you'){const was=hf.q;hf.q=$('hq').value.trim();renderHomeList(true);if(!was&&hf.q)$('hall').scrollIntoView({block:'start'});return}$('q').value=$('hq').value;cBrand='';cN=60;goCat()};
 document.addEventListener('click',e=>{let x;
-  if(x=e.target.closest('[data-cat]')){if(tab==='you'){hf.cat=hf.cat===x.dataset.cat?'':x.dataset.cat;renderHomeList(true);if(hf.cat)$('hall')?.scrollIntoView({behavior:'smooth',block:'start'});return}$('hq').value=$('q').value=x.dataset.cat;goCat()}
+  if(x=e.target.closest('[data-cat]')){if(tab==='you'){hf.cat=hf.cat===x.dataset.cat?'':x.dataset.cat;renderHomeList(true);if(hf.cat)setTimeout(()=>$('hall')?.scrollIntoView({behavior:RMO.matches?'auto':'smooth',block:'start'}),420);return}}
   else if(x=e.target.closest('[data-hkind]')){hf.kind=x.dataset.hkind;document.querySelectorAll('[data-hkind]').forEach(y=>y.classList.toggle('on',y===x));renderHomeList(true)}
-  else if(x=e.target.closest('#hclear')){hf.q='';hf.cat='';hf.kind='';$('hq').value='';if($('hs'))$('hs').value='';document.querySelectorAll('[data-hkind]').forEach(y=>y.classList.toggle('on',y.dataset.hkind===''));renderHomeList(true)}
+  else if(x=e.target.closest('#hclear')){hf.q='';hf.cat='';hf.kind='';$('hq').value='';document.querySelectorAll('[data-hkind]').forEach(y=>y.classList.toggle('on',y.dataset.hkind===''));renderHomeList(true)}
   else if(x=e.target.closest('[data-hsort]')){hf.sort=x.dataset.hsort;renderHomeList(true)}
   else if(x=e.target.closest('[data-hmore]')){hN+=HSTEP;renderHomeList()}
   else if(x=e.target.closest('[data-kind]')){$('kind').value=x.dataset.kind;document.querySelectorAll('[data-kind]').forEach(y=>y.classList.toggle('on',y===x));renderCat()}
@@ -1055,30 +1133,11 @@ function sub(col,map,key){
     if(key!=='u'){build();acBuild()}if(me&&key==='u'&&!U.has(me)&&!s.metadata.fromCache)me=null;if(key==='u'&&first.u)autoPick();renderAll()},
     e=>{clearTimeout(timer);status('Veriler okunamadı.')});
 }
-renderAll();
+renderAll();tabUI();
 (async()=>{db=await window.claude?.use?.('db');if(!db){clearTimeout(timer);status('Veritabanına bağlanılamadı, internet bağlantını kontrol et.');return}
   sub('perfumes',P,'p');sub('dupes',D,'d');sub('profiles',U,'u')})();
 initUser();
 }
-</script>
-<script type="module">
-import autoAnimate from 'https://cdn.jsdelivr.net/npm/@formkit/auto-animate@0.11.0/index.mjs';
-for(const id of ['t-you','t-me','t-wiz','plist','status'])try{const el=document.getElementById(id);if(el)autoAnimate(el,{duration:180})}catch(e){}
-// Liquid Glass alt sekme çubuğu: glisse (github.com/0kzh/glisse) TabBar bileşeni
-try{
-  const [{createElement:h,useState,useEffect},{createRoot},{TabBar}]=await Promise.all([
-    import('https://cdn.jsdelivr.net/npm/react@19.3.1/+esm'),
-    import('https://cdn.jsdelivr.net/npm/react-dom@19.3.1/client/+esm'),
-    import('https://cdn.jsdelivr.net/npm/glisse@1.0.2/+esm')]);
-  const items=[['you','compass','Keşfet'],['wiz','magic-wand','Sihirbaz'],['cat','books','Katalog'],['me','heart','Alanım'],['people','user-circle','Profil']]
-    .map(([value,ic,label])=>({value,label,icon:h('i',{className:'ph ph-'+ic,'aria-hidden':true})}));
-  const cur=()=>document.querySelector('nav.tabs button[aria-selected="true"]')?.dataset.t||'you';
-  function Bar(){const [v,setV]=useState(cur());
-    useEffect(()=>{const f=e=>setV(e.detail);addEventListener('parfum-tab',f);return()=>removeEventListener('parfum-tab',f)},[]);
-    return h(TabBar,{items,value:items.some(i=>i.value===v)?v:null,'aria-label':'Sekmeler',onValueChange:x=>document.querySelector(`nav.tabs button[data-t="${x}"]`)?.click()})}
-  createRoot(document.getElementById('lgbar')).render(h(Bar));
-  document.documentElement.classList.add('lg');
-}catch(e){console.warn('Liquid glass çubuğu yüklenemedi, normal çubuk kullanılıyor',e)}
 </script>
 </body>
 </html>
