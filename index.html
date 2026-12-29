@@ -22,9 +22,6 @@
    davet koduyla katılmış cihazlara okuma/yazma izni verir (firestore.rules). */
 (function(){
   const cfg={"apiKey": "AIzaSyAySYEFD7mn0RqnIuzjZC7OAjkamGlq6iI", "authDomain": "parfum-rehberi-11d40.firebaseapp.com", "projectId": "parfum-rehberi-11d40", "storageBucket": "parfum-rehberi-11d40.firebasestorage.app", "messagingSenderId": "858193887504", "appId": "1:858193887504:web:5ea7ec6ffc288b09cf6595"};
-  let dev=null;try{dev=localStorage.getItem('parfum-cihaz')}catch(e){}
-  if(!dev){dev='c-'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('parfum-cihaz',dev)}catch(e){}}
-  window.__adopt=id=>{dev=id;try{localStorage.setItem('parfum-cihaz',id)}catch(e){}};
   let fdb=null,auth=null;
   try{firebase.initializeApp(cfg);fdb=firebase.firestore();auth=firebase.auth()}catch(e){console.error(e)}
   let hashCode=null;const m=/[#&]davet=([a-z0-9]+)/i.exec(location.hash||'');
@@ -52,8 +49,7 @@
       gate(uid,resolve);
     }).catch(e=>{console.warn('anonim giriş yok',e&&e.code);resolve(fdb)}); /* Authentication henüz açık değil */
   });
-  const user={me:async()=>({id:dev,name:'Bu cihaz'}),id:async()=>dev};
-  window.claude={use:async n=>n==='db'?ready:n==='user'?user:null};
+  window.claude={use:async n=>n==='db'?ready:null};
 })();
 </script>
 <title>Parfüm rehberi</title>
@@ -310,6 +306,11 @@ nav.tabs .sec{display:none}
 .sw .nw{width:66px;height:66px;border-radius:50%;border:2px dashed var(--mute);display:grid!important;place-items:center;font-size:26px;color:var(--acc2)}
 .sw small{max-width:76px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
 .sw .lk{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12px}
+#kilit{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;background:#0c0e14b8;overflow-y:auto;overscroll-behavior:contain}
+#kilit form{width:100%;max-width:400px;margin:auto;background:var(--card2);color:var(--ink);border-radius:28px;padding:26px 22px 20px;gap:14px}
+#kilit h2{margin:0;font-size:32px}#kilit p{margin:0;font-size:16px;color:var(--mute)}
+#kilit input{background:var(--card);min-height:54px}#kilit .pin{font-size:24px;letter-spacing:.35em;text-align:center}
+#kilit .err{color:var(--bad);min-height:1.4em}#kilit .pf-cta{margin-top:0}
 .pf-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pf-cta .b{flex:1}
 .pf form[hidden]{display:none}.pf-empty{text-align:center;padding:34px 18px}.pf-empty>i{font-size:52px;color:var(--acc2)}
 @media(min-width:900px){.pf{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.pf-hero,#pf-rec,.pf-empty{grid-column:1/-1}.pf-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:0 40px;padding:36px 40px}.pf-hero .pf-desc{grid-column:1}.pf-stats{grid-column:2;grid-row:1/3;align-self:center;margin:0;border:0;padding:0}.pf-sec{padding:26px}.pf-cta .b{flex:0 1 auto}}
@@ -869,28 +870,70 @@ function ringOf(u){const t=dnaOf(u).top.slice(0,4);if(!t.length)return'conic-gra
   const cs=t.map(([k])=>colOf(k));return`conic-gradient(${[...cs,cs[0]].join(',')})`}
 const avatar=(u,cls='')=>`<span class="av ${cls}" style="--ring:${ringOf(u)}"><span>${esc(ini(u?.name))}</span></span>`;
 function persona(top){if(!top.length)return null;const sc=PERS.map(([ks])=>top.reduce((a,[k,v])=>a+(ks.includes(k)?v:0),0));const i=sc.indexOf(Math.max(...sc));return PERS[i]}
-let ACCT=undefined,acctAuto=false,pfNew=false;
-async function initUser(){let u=null;try{u=await window.claude?.use?.('user')}catch(e){}
-  if(!u){ACCT=null;renderAll();return}
-  try{const m=await u.me();const id=m?.id||await u.id();ACCT=id?{id,name:m?.name||'',api:u}:null}catch(e){ACCT=null}
-  autoPick();renderAll()}
-function linkedId(){if(!ACCT)return null;for(const[i,u]of U)if(u.owner===ACCT.id)return i;return null}
-function autoPick(){if(acctAuto||!ACCT||!first.u)return;acctAuto=true;const l=linkedId();if(l&&me!==l)pick(l)}
+/* Profil kilidi: her profilin 6 haneli şifresi var, en çok PFMAX profil. Şifreyi sunucu denetler (firestore.rules):
+   secrets/<profil> kimseye okunmaz, access/<cihaz> yalnızca doğru şifreyle yazılır, profile yalnızca içeride olan cihaz yazar. */
+const PFMAX=5;let UID=null,lockOn=false,eskiMe=me,lkMode=null,lkId=null,lkBad=0,lkWait=0;
+const setMe=i=>{me=i||null;try{i?localStorage.setItem('parfum-profil',i):localStorage.removeItem('parfum-profil')}catch(e){}};
+async function pinHash(id,pin){const t=new TextEncoder(),k=await crypto.subtle.importKey('raw',t.encode(pin),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('parfum-rehberi:'+id),iterations:200000},k,256);
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const denied=e=>e&&e.code==='permission-denied';
+async function initLock(){UID=firebase.auth().currentUser?.uid||null;if(!UID){setMe(null);renderAll();return}
+  const ref=db.doc('access/'+UID);
+  try{const a=await ref.get({source:'server'});
+    if(!a.exists)setMe(null);
+    else{const d=a.data();try{await ref.set(d);setMe(d.profile)}catch(e){if(!denied(e))throw e;setMe(null);await ref.delete().catch(()=>{});status('Profilin şifresi değişmiş, yeni şifreyle tekrar gir.')}}
+    lockOn=true}
+  catch(e){if(denied(e))setMe(null)}
+  renderAll();claimAsk()}
+/* şifresi olmayan eski profil: bu cihazda açıksa sahibinden bir kez şifre istenir */
+function claimAsk(){if(!lockOn||!first.u||me||lkMode||!eskiMe)return;const u=U.get(eskiMe);if(u&&!u.locked)kilitAc('claim',eskiMe);eskiMe=null}
+function pfGo(id){const u=U.get(id);if(!u||id===me)return;kilitAc(u.locked?'enter':'claim',id)}
+const pinIn=(n,l,ac)=>`<label>${l}<input class="pin" name="${n}" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="${ac}"></label>`;
+function kilitAc(mode,id){kilitKapa();lkMode=mode;lkId=id;const n=esc(U.get(id)?.name||''),el=document.createElement('div');el.id='kilit';
+  const T={enter:[n,'Bu profil kilitli. Girmek için 6 haneli şifresini yaz.','Gir'],
+    claim:[`${n}, profilini kilitle`,'6 haneli bir şifre belirle. Bundan sonra bu profile yalnızca şifreyi bilen girebilir.','Kilitle'],
+    new:['Yeni profil','Adını yaz ve 6 haneli bir şifre belirle. Profiline yalnızca bu şifreyle girilir.','Profil oluştur'],
+    change:['Şifreyi değiştir','Diğer cihazlarında yeni şifreyle tekrar girmen gerekir.','Değiştir']}[mode];
+  el.innerHTML=`<form id="fk" role="dialog" aria-modal="true" aria-labelledby="fk-t"><h2 id="fk-t">${T[0]}</h2><p>${T[1]}</p>${mode==='new'?'<label>Adın<input name="ad" required maxlength="40" autocomplete="nickname"></label>':''}${mode==='enter'?pinIn('pin','Şifre','current-password'):(mode==='change'?pinIn('eski','Şimdiki şifre','current-password'):'')+pinIn('pin','Yeni şifre','new-password')+pinIn('pin2','Yeni şifre, tekrar','new-password')}<div class="err" role="alert"></div><div class="pf-cta"><button class="b" type="button" data-lk="kapat">Vazgeç</button><button class="b p" type="submit">${T[2]}</button></div>${mode==='enter'?'<p>Şifreni unuttuysan Ahmet sıfırlatabilir.</p>':''}</form>`;
+  document.body.appendChild(el);el.addEventListener('pointerdown',e=>{if(e.target===el)kilitKapa()});if(!document.getElementById('splash'))el.querySelector('input').focus()}
+function kilitKapa(){document.getElementById('kilit')?.remove();lkMode=lkId=null}
+async function kilitGonder(f){const err=f.querySelector('.err'),b=f.querySelector('[type=submit]'),mode=lkMode,say=t=>{err.textContent=t};let id=lkId;
+  if(!db||!UID){say('Bağlantı yok, tekrar dene.');return}
+  if(mode!=='enter'&&f.pin.value!==f.pin2.value){say('İki şifre aynı değil.');f.pin2.value='';f.pin2.focus();return}
+  if(Date.now()<lkWait){say(`Çok fazla deneme. ${Math.ceil((lkWait-Date.now())/1000)} saniye bekle.`);return}
+  b.disabled=true;say('');const acc=db.doc('access/'+UID),sec=i=>db.doc('secrets/'+i);
+  try{
+    if(mode==='new'){const n=f.ad.value.trim();if(!n){say('Adını yaz.');b.disabled=false;return}
+      id=slug(n);if(U.has(id))id+='-'+Date.now().toString(36);const pin=await pinHash(id,f.pin.value),sl=db.doc('meta/slots');
+      await db.runTransaction(async t=>{const ids=(await t.get(sl)).data()?.ids||[];if(ids.length>=PFMAX)throw{code:'dolu'};
+        t.update(sl,{ids:[...ids,id]});t.set(sec(id),{pin});t.set(acc,{profile:id,pin});
+        t.set(db.doc('profiles/'+id),{name:n,likes:[],dislikes:[],want:[],have:[],budget:'ikisi',locked:true})})}
+    else{const pin=await pinHash(id,f.pin.value);
+      if(mode==='enter')await acc.set({profile:id,pin});
+      else{const w=db.batch();
+        if(mode==='change')await acc.set({profile:id,pin:await pinHash(id,f.eski.value)});
+        w.set(sec(id),{pin});w.set(acc,{profile:id,pin});if(mode==='claim')w.update(db.doc('profiles/'+id),{locked:true,owner:null});await w.commit()}}
+    lkBad=0;kilitKapa();status(mode==='change'?'Şifren değişti.':'');setMe(id);qz=null;renderAll()}
+  catch(e){b.disabled=false;
+    if(e?.code==='dolu')say(`Beş profil de dolu.`);
+    else if(denied(e)&&(mode==='enter'||mode==='change')){if(++lkBad>=5){lkBad=0;lkWait=Date.now()+30000}say(mode==='change'?'Şimdiki şifre yanlış.':'Şifre yanlış.');const i=f.eski||f.pin;i.value='';i.focus()}
+    else if(denied(e))say(mode==='claim'?'Bu profil bu arada kilitlenmiş. Şifresiyle gir.':'Profil açılamadı, tekrar dene.');
+    else say('Bağlanılamadı, tekrar dene.')}}
+async function cikis(){if(!UID)return;try{await db.doc('access/'+UID).delete();setMe(null);qz=null;renderAll();toTop()}catch(e){status('Çıkış yapılamadı, tekrar dene.')}}
 const SEAS=[['ilkbahar','flower-tulip','İlkbahar'],['yaz','sun','Yaz'],['sonbahar','leaf','Sonbahar'],['kis','snowflake','Kış']];
 function renderPeople(){
-  const s=$('prof');s.innerHTML='<option value="">Profil seç…</option>'+[...U].map(([i,u])=>`<option value="${esc(i)}" ${i===me?'selected':''}>${esc(u.name)}${u.owner&&ACCT&&u.owner===ACCT.id?' ✓':''}</option>`).join('');
+  const s=$('prof');s.innerHTML='<option value="">Profil seç…</option>'+[...U].map(([i,u])=>`<option value="${esc(i)}" ${i===me?'selected':''}>${esc(u.name)}</option>`).join('');
   const el=$('t-people');if(!el||tab!=='people')return;
-  const u=U.get(me),lid=linkedId();
+  const u=U.get(me);
   if(u&&qz){renderQuiz(el);return}
   if(!u)qz=null;
-  const sw=`<div class="sw" role="list">${[...U].map(([i,x])=>`<button role="listitem" class="${i===me?'on':''}" data-pick="${esc(i)}" aria-pressed="${i===me}"><span style="position:relative">${avatar(x)}${x.owner?`<span class="lk" title="Bir cihaza bağlı"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i></span>`:''}</span><small>${esc(x.name)}</small></button>`).join('')}<button data-pfnew="1"><span class="nw"><i class="ph ph-plus" aria-hidden="true"></i></span><small>Yeni profil</small></button></div>`;
-  const newForm=`<form id="fp" style="margin-top:10px" ${pfNew||!U.size?'':'hidden'}><label>Yeni profil adı<input id="p-name" required placeholder="ör. Ahmet" autocomplete="nickname"></label><button class="b p" type="submit"><i class="ph ph-user-plus" aria-hidden="true"></i>Profil oluştur${ACCT&&!lid?' ve bu cihaza bağla':''}</button></form>`;
+  const sw=`<p class="muted" style="margin:0">${U.size} / ${PFMAX} profil dolu. Her profil kendi şifresiyle açılır.</p><div class="sw" role="list">${[...U].map(([i,x])=>`<button role="listitem" class="${i===me?'on':''}" data-pick="${esc(i)}" aria-pressed="${i===me}"><span style="position:relative">${avatar(x)}${i!==me&&x.locked?`<span class="lk" title="Şifreli"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i></span>`:''}</span><small>${esc(x.name)}</small></button>`).join('')}${!u&&U.size<PFMAX?'<button data-pfnew="1"><span class="nw"><i class="ph ph-plus" aria-hidden="true"></i></span><small>Yeni profil</small></button>':''}</div>`;
   let h='<div class="pf">';
-  if(!u){h+=`<div class="pf-sec pf-empty"><i class="ph-duotone ph-user-circle-plus ph" aria-hidden="true"></i><h2 style="margin:8px 0 4px">Kokunu tanıyalım</h2><p class="muted">Aşağıdan profilini seç ya da yenisini oluştur. Beğendiklerin ve koleksiyonun koku imzanı çıkarır.</p></div><div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Profiller</h3>${sw}${newForm}</div>${acctSec(null,lid)}</div>`;keep(el,()=>el.innerHTML=h);return}
+  if(!u){h+=`<div class="pf-sec pf-empty"><i class="ph-duotone ph-user-circle-plus ph" aria-hidden="true"></i><h2 style="margin:8px 0 4px">Kokunu tanıyalım</h2><p class="muted">Aşağıdan profilini seç ya da yenisini oluştur. Beğendiklerin ve koleksiyonun koku imzanı çıkarır.</p></div><div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Profiller</h3>${sw}</div></div>`;keep(el,()=>el.innerHTML=h);return}
   const d=dnaOf(u),pe=persona(d.top),have=(u.have||[]).filter(i=>P.has(i)),want=(u.want||[]).filter(i=>P.has(i)),likes=(u.likes||[]).filter(i=>P.has(i));
   const val=have.reduce((a,i)=>a+(priceOf(i)||0),0);
-  const mine=ACCT&&u.owner===ACCT.id;
-  h+=`<div class="pf-hero"><div class="pf-top">${avatar(u)}<div class="pf-id"><div class="pf-per">${pe?esc(pe[1]):'Koku imzası bekleniyor'}</div><h1>${esc(u.name)}</h1>${mine?`<span class="pf-acc"><i class="ph-fill ph-check-circle" aria-hidden="true"></i>Bu cihaza bağlı</span>`:u.owner?`<span class="pf-acc"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i>Başka cihaza bağlı</span>`:''}</div></div>
+  h+=`<div class="pf-hero"><div class="pf-top">${avatar(u)}<div class="pf-id"><div class="pf-per">${pe?esc(pe[1]):'Koku imzası bekleniyor'}</div><h1>${esc(u.name)}</h1><span class="pf-acc"><i class="ph-fill ph-lock-simple" aria-hidden="true"></i>Şifreyle kilitli</span></div></div>
   <p class="pf-desc">${pe?esc(pe[2]):'Birkaç parfümü beğen ya da koleksiyonuna ekle; koku imzan burada belirecek.'}</p>
   <div class="pf-stats"><div><b>${have.length}</b><small>Koleksiyon</small></div><div><b>${want.length}</b><small>İstek</small></div><div><b>${likes.length}</b><small>Beğeni</small></div><div><b>${val?(val>=1000?(Math.round(val/100)/10).toLocaleString('tr-TR')+'b':val):'–'}</b><small>Değer ₺</small></div></div></div>`;
   h+=qzSection(u);
@@ -903,24 +946,13 @@ function renderPeople(){
   if(fr.length)h+=`<div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Arkadaş uyumu</h3><p class="muted" style="margin:0">Koku zevkiniz ne kadar benziyor?</p>${fr.map(([i,x,c])=>{const sh=(u.have||[]).filter(y=>(x.have||[]).includes(y)||(x.likes||[]).includes(y)).length;return`<div class="fr">${avatar(x)}<div class="fn"><b>${esc(x.name)}</b><small>${c==null?'Testi henüz çözmedi':c>=.8?'Neredeyse ikiz zevk':c>=.6?'Çok benzer zevkler':c>=.4?'Ortak noktalarınız var':'Bambaşka zevkler'}${sh?` · ${sh} ortak parfüm`:''}</small></div><span class="fp">${c==null?'–':'%'+pct(c)}</span></div>`}).join('')}</div>`;
   const B=u.budget||'ikisi';
   h+=`<div class="pf-sec"><h3><i class="ph ph-wallet" aria-hidden="true"></i>Bütçe tercihi</h3><div class="seg" style="margin-top:10px">${[['bütçe','Muadil'],['ikisi','İkisi de'],['lüks','Orijinal']].map(([k,l])=>`<button class="${B===k?'on':''}" data-budget="${k}" aria-pressed="${B===k}">${l}</button>`).join('')}</div><div class="pf-cta"><button class="b" data-go="me"><i class="ph ph-heart" aria-hidden="true"></i>Alanım</button><button class="b p" data-qzjump="1"><i class="ph ph-sparkle" aria-hidden="true"></i>Önerilerim</button></div></div>`;
-  h+=`<div class="pf-sec"><h3><i class="ph ph-swap" aria-hidden="true"></i>Profil değiştir</h3>${sw}${newForm}</div>`;
-  h+=acctSec(u,lid)+'</div>';
+  h+=`<div class="pf-sec"><h3><i class="ph ph-users-three" aria-hidden="true"></i>Profiller</h3>${sw}</div>`;
+  h+=`<div class="pf-sec"><h3><i class="ph ph-lock-simple" aria-hidden="true"></i>Giriş ve şifre</h3><p class="muted" style="margin:0">Bu cihaz senin profilinde açık kalır. Başka bir telefonda da aynı şifreyle girebilirsin.</p><div class="pf-cta"><button class="b" data-lk="degistir">Şifreyi değiştir</button><button class="b" data-lk="cikis">Çıkış yap</button></div></div></div>`;
   keep(el,()=>el.innerHTML=h);
 }
-function acctSec(u,lid){
-  let h=`<div class="pf-sec"><h3><i class="ph ph-device-mobile" aria-hidden="true"></i>Bu cihaz</h3>`;
-  if(!ACCT)return h+'<p class="muted">Yükleniyor…</p></div>';
-  h+=`<p class="muted" style="margin:0 0 4px">Hesap ya da şifre yok. Profilini bu cihaza bağlarsan site her açılışta seni tanır.</p>`;
-  if(u){if(u.owner===ACCT.id)h+=`<p class="muted" style="margin-top:10px">Bu profil bu cihazda otomatik açılır.</p><div class="pf-cta"><button class="b" data-unlink="1"><i class="ph ph-link-break" aria-hidden="true"></i>Bağlantıyı kaldır</button></div>`;
-    else if(u.owner)h+=`<p class="note">Bu profil başka bir cihaza bağlı. Senin profilinse bu cihazda da açabilirsin.</p><div class="pf-cta"><button class="b p" data-adopt="1"><i class="ph ph-link" aria-hidden="true"></i>Bu benim, bu cihazda da aç</button></div>`;
-    else if(lid)h+=`<p class="muted" style="margin-top:10px">Bu cihaz zaten <b>${esc(U.get(lid)?.name)}</b> profiline bağlı.</p>`;
-    else h+=`<div class="pf-cta"><button class="b p" data-link="1"><i class="ph ph-link" aria-hidden="true"></i>“${esc(u.name)}” profilini bu cihaza bağla</button></div>`}
-  return h+'</div>'}
-document.addEventListener('click',async e=>{let x;
-  if(x=e.target.closest('[data-pfnew]')){pfNew=true;renderPeople();$('p-name')?.focus();return}
-  if(e.target.closest('[data-adopt]')&&me&&ACCT){const o=U.get(me)?.owner;if(o){window.__adopt(o);ACCT.id=o;renderAll()}return}
-  if(e.target.closest('[data-link]')&&me&&ACCT){if(linkedId())return;await save('profiles/'+me,{owner:ACCT.id},true);return}
-  if(e.target.closest('[data-unlink]')&&me&&ACCT&&U.get(me)?.owner===ACCT.id){await save('profiles/'+me,{owner:null},true);return}});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-pfnew],[data-lk]');if(!x)return;const a=x.dataset.lk;
+  if(x.dataset.pfnew)kilitAc('new');else if(a==='kapat')kilitKapa();else if(a==='degistir'&&me)kilitAc('change',me);else if(a==='cikis')cikis()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lkMode){e.stopImmediatePropagation();kilitKapa()}},true);
 function renderDl(){$('dl-all').innerHTML=[...P.values()].map(p=>`<option value="${esc(label(p))}">`).join('')}
 function renderOpen(){
   if(!open||!P.has(open)){$('ov').classList.remove('open');document.body.style.overflow='';return}
@@ -1302,8 +1334,7 @@ document.addEventListener('click',e=>{let x;
   else if(x=e.target.closest('[data-hmore]')){hN+=HSTEP;renderHomeList()}
   else if(x=e.target.closest('[data-kind]')){$('kind').value=x.dataset.kind;document.querySelectorAll('[data-kind]').forEach(y=>y.classList.toggle('on',y===x));renderCat()}
   else if(x=e.target.closest('[data-go]')){document.querySelector(`nav button[data-t="${x.dataset.go}"]`).click()}});
-$('prof').onchange=e=>pick(e.target.value);
-function pick(i){me=i||null;try{i?localStorage.setItem('parfum-profil',i):localStorage.removeItem('parfum-profil')}catch(e){}renderAll()}
+$('prof').onchange=e=>{const v=e.target.value;e.target.value=me||'';if(v)pfGo(v)};
 function flyOpen(o){const im=o.querySelector('img'),go=()=>{open=o.dataset.open;renderOpen()};
   if(!document.startViewTransition||RMO.matches||!im){go();return}
   im.style.viewTransitionName='sise';document.startViewTransition(()=>{im.style.viewTransitionName='';go();const h=document.querySelector('.dh img');if(h)h.style.viewTransitionName='sise'}).finished.finally(()=>{const h=document.querySelector('.dh img');if(h)h.style.viewTransitionName=''})}
@@ -1315,7 +1346,7 @@ document.addEventListener('click',async e=>{
   const fl=e.target.closest('[data-fill]');if(fl&&P.has(fl.dataset.fill)){const p=P.get(fl.dataset.fill);editId=fl.dataset.fill;
     $('a-name').value=p.name||'';$('a-brand').value=p.brand||'';$('a-kind').value=p.kind||'orijinal';if(p.gender)$('a-gender').value=p.gender;
     $('a-msg').textContent=`“${p.name}” için akor ve notaları yazıp Kaydet'e bas.`;open=null;renderOpen();document.querySelector('nav button[data-t="add"]').click();$('a-acc').focus();return}
-  const pk=e.target.closest('[data-pick]');if(pk){pick(pk.dataset.pick);return}
+  const pk=e.target.closest('[data-pick]');if(pk){pfGo(pk.dataset.pick);return}
   const bg=e.target.closest('[data-budget]');if(bg&&me){const u=U.get(me);if(u){u.budget=bg.dataset.budget;renderYou();renderPeople()}await save('profiles/'+me,{budget:bg.dataset.budget},true);return}
   const mk=e.target.closest('[data-mark]');if(mk&&me&&open){
     const u=U.get(me),k=mk.dataset.mark,cur=new Set(u[k]||[]);const on=!cur.has(open);on?cur.add(open):cur.delete(open);
@@ -1327,8 +1358,7 @@ document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='fpr'){const v=$('pr-v').value.trim().replace(',','.');if(!v||isNaN(+v))return;const d=new Date();
     await save('perfumes/'+open,{['prices.'+$('pr-s').value]:{tl:+v,date:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,by:U.get(me)?.name||''}},true);return}
-  if(f.id==='fp'){const n=$('p-name').value.trim();if(!n)return;let id=slug(n);if(U.has(id))id+='-'+Date.now().toString(36);
-    const doc={name:n,likes:[],dislikes:[],want:[],have:[],budget:'ikisi'};if(ACCT&&!linkedId())doc.owner=ACCT.id;if(await save('profiles/'+id,doc)){f.reset();pfNew=false;pick(id)}return}
+  if(f.id==='fk'){kilitGonder(f);return}
   if(f.id==='fa'){const n=$('a-name').value.trim(),b=$('a-brand').value.trim();let id=slug(b+'-'+n);
     if(editId&&P.has(editId))id=editId;editId=null;
     const acc={};list($('a-acc').value).forEach(x=>{const [k,v]=x.split(':');if(k&&k.trim())acc[k.trim()]=Math.max(1,Math.min(100,parseInt(v)||60))});
@@ -1354,7 +1384,7 @@ document.addEventListener('submit',async e=>{
 async function save(path,data,merge){
   if(!db){status('Kayıt şu an yapılamıyor: veritabanına bağlanılamadı.');return false}
   try{const r=db.doc(path);if(merge)await r.update(data);else await r.set(data);return true}
-  catch(e){status(e&&(e.code==='invalid_argument'||e.code==='permission-denied')?'Kaydetme iznin yok gibi görünüyor (sayfanın sahibinden düzenleme izni iste).':e&&e.code==='quota_exceeded'?'Veritabanı dolu.':'Kaydedilemedi, tekrar dene.');return false}
+  catch(e){status(e&&(e.code==='invalid_argument'||e.code==='permission-denied')?'Kaydedilemedi. Profil sekmesinden şifrenle yeniden girmeyi dene.':e&&e.code==='quota_exceeded'?'Veritabanı dolu.':'Kaydedilemedi, tekrar dene.');return false}
 }
 function status(t){$('status').textContent=t;$('status').hidden=!t}
 
@@ -1364,13 +1394,12 @@ let first={p:0,d:0,u:0},timer=setTimeout(()=>status('Veriler henüz gelmedi; ba�
 function sub(col,map,key){
   db.collection(col).onSnapshot(s=>{map.clear();s.docs.forEach(d=>map.set(d.id,d.data()));if(!s.metadata.fromCache)first[key]=1;
     if(first.p&&first.d&&first.u){clearTimeout(timer);status(P.size?'':'Katalog boş.')}
-    if(key!=='u'){build();acBuild()}if(me&&key==='u'&&!U.has(me)&&!s.metadata.fromCache)me=null;if(key==='u'&&first.u)autoPick();renderAll()},
+    if(key!=='u'){build();acBuild()}if(me&&key==='u'&&!U.has(me)&&!s.metadata.fromCache)me=null;renderAll();if(key==='u')claimAsk()},
     e=>{clearTimeout(timer);status('Veriler okunamadı.')});
 }
 renderAll();tabUI();
 (async()=>{db=await window.claude?.use?.('db');if(!db){clearTimeout(timer);status('Veritabanına bağlanılamadı, internet bağlantını kontrol et.');return}
-  sub('perfumes',P,'p');sub('dupes',D,'d');sub('profiles',U,'u')})();
-initUser();
+  sub('perfumes',P,'p');sub('dupes',D,'d');sub('profiles',U,'u');initLock()})();
 }
 </script>
 </body>
